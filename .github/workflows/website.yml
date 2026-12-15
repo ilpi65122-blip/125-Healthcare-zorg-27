@@ -1,6 +1,7 @@
 name: website
 on:
   push:
+    branches: [main]
     paths: ['apps/website/**', '.github/workflows/website.yml']
   pull_request:
     paths: ['apps/website/**', '.github/workflows/website.yml']
@@ -19,8 +20,11 @@ jobs:
       - run: npm run build
       - uses: actions/upload-artifact@v4
         with: { name: website-dist, path: apps/website/dist }
-  # Deploy gate: stays red while legal pages are placeholders. A future deploy job must `needs: legal-gate`.
+  # Deploy gate: runs on main only (the branch a future deploy job ships from) and stays red while
+  # legal pages are placeholders. A future deploy job must `needs: legal-gate`. Run it locally with
+  # `npm run check:legal`. It does not run on pull requests, so PR CI reflects build health only.
   legal-gate:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     steps:

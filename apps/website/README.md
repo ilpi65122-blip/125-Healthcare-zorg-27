@@ -35,7 +35,7 @@ Copy `.env.example` to `.env`. `CRM_ADAPTER=dev-file` writes submissions to `./.
 ## Open items before launch
 
 - `TODO(nl-translation)`: Dutch care and legal copy, by a native speaker (UI labels are already Dutch).
-- `TODO(legal)`: privacy statement, complaints procedure, imprint. CI's `legal-gate` job stays red until done.
+- `TODO(legal)`: privacy statement, complaints procedure, imprint. The `legal-gate` CI job on `main` stays red until done (`npm run check:legal` locally).
 - `TODO(content)`: contact details, domain, referral response time, languages offered, PGB steps check.
 - `TODO(George: choose store)`: EU-hosted store and mail provider for the `email` adapter.
 - Security headers are set by middleware on server-rendered pages. Configure the same headers at the host / reverse proxy for static files (values in `src/middleware.ts`).
