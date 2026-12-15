@@ -1,0 +1,19 @@
+---
+import { getCollection, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import type { Lang } from '../../i18n/ui';
+
+/** Static content pages. Form pages (refer, contact, work-with-us) have their own server routes. */
+export async function getStaticPaths() {
+  const ownRoutes = new Set(['refer', 'contact', 'work-with-us', 'portal']);
+  const all = await getCollection('pages');
+  return all
+    .map((entry) => { const [lang, slug] = entry.id.split('/'); return { lang, slug, entry }; })
+    .filter(({ slug }) => !ownRoutes.has(slug!))
+    .map(({ lang, slug, entry }) => ({ params: { lang, slug }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const lang = Astro.params.lang as Lang;
+const { Content } = await render(entry);
+---
+<Page lang={lang} data={entry.data} noindex={entry.data.legal}><Content /></Page>

@@ -1,0 +1,58 @@
+---
+export const prerender = false;
+// Used only by the static GitHub Pages preview, where every route is prerendered.
+export const getStaticPaths = () => [{ params: { lang: 'en' } }, { params: { lang: 'nl' } }];
+import { getEntry, render } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import FormShell from '../../../components/forms/FormShell.astro';
+import Field from '../../../components/forms/Field.astro';
+import { isLang } from '../../../i18n/ui';
+import { formsUi } from '../../../i18n/forms';
+import { regions } from '../../../data/regions';
+import { getCrm, clientTypes, fundings, callbacks } from '../../../lib/crm';
+import { validateReferral } from '../../../lib/forms/validate';
+import { handleForm } from '../../../lib/forms/handle';
+
+const lang = Astro.params.lang;
+if (!isLang(lang)) return new Response(null, { status: 404 });
+const entry = (await getEntry('pages', `${lang}/refer`))!;
+const { Content } = await render(entry);
+const f = formsUi[lang];
+const r = f.referral;
+const state = await handleForm(Astro, 'referral', validateReferral, (d) => getCrm().createReferralRequest(d), f);
+if (state instanceof Response) return state;
+const { errors, values, formError } = state;
+const e = (k: string) => (errors[k] ? f.errors[errors[k]!] : undefined);
+const labels = { referrerName: r.referrerName, referrerOrganisation: r.referrerOrganisation, referrerRole: r.referrerRole, referrerEmail: r.referrerEmail, referrerPhone: r.referrerPhone, municipality: r.municipality, clientType: r.clientType, funding: r.funding, preferredCallback: r.preferredCallback, note: r.note, consent: f.privacyLink };
+const muniOptions = [...regions.map((x) => ({ value: x.name, label: x.name }))];
+const common = { requiredLabel: f.required, optionalLabel: f.optional, choose: f.choose };
+---
+<Page lang={lang} data={entry.data} noindex>
+  <Content />
+  <FormShell lang={lang} errors={errors} labels={labels} formError={formError} submit={formsUi[lang] && (lang === 'nl' ? 'Aanmelding versturen' : 'Submit referral request')} consentValue={values.consent}>
+    <div class="group">
+      <h2>{r.aboutYou}</h2>
+      <div class="row">
+        <Field {...common} name="referrerName" label={r.referrerName} required autocomplete="name" value={values.referrerName} error={e('referrerName')} maxlength={120} />
+        <Field {...common} name="referrerRole" label={r.referrerRole} autocomplete="organization-title" value={values.referrerRole} error={e('referrerRole')} maxlength={120} />
+      </div>
+      <Field {...common} name="referrerOrganisation" label={r.referrerOrganisation} hint={r.referrerOrganisationHint} required autocomplete="organization" value={values.referrerOrganisation} error={e('referrerOrganisation')} maxlength={160} />
+      <div class="row">
+        <Field {...common} name="referrerEmail" type="email" label={r.referrerEmail} required autocomplete="email" value={values.referrerEmail} error={e('referrerEmail')} />
+        <Field {...common} name="referrerPhone" type="tel" label={r.referrerPhone} required autocomplete="tel" value={values.referrerPhone} error={e('referrerPhone')} />
+      </div>
+      <Field {...common} as="radios" name="preferredCallback" label={r.preferredCallback} value={values.preferredCallback} error={e('preferredCallback')} options={callbacks.map((v) => ({ value: v, label: r.callbacks[v]! }))} />
+    </div>
+    <div class="group">
+      <h2>{r.aboutClient}</h2>
+      {muniOptions.length > 0 ? (
+        <Field {...common} as="select" name="municipality" label={r.municipality} required value={values.municipality} error={e('municipality')} options={[...muniOptions, { value: 'other', label: f.other }]} />
+      ) : (
+        <Field {...common} name="municipality" label={r.municipality} required autocomplete="off" value={values.municipality} error={e('municipality')} maxlength={120} />
+      )}
+      <Field {...common} as="radios" name="clientType" label={r.clientType} required value={values.clientType} error={e('clientType')} options={clientTypes.map((v) => ({ value: v, label: r.clientTypes[v]! }))} />
+      <Field {...common} as="radios" name="funding" label={r.funding} required value={values.funding} error={e('funding')} options={fundings.map((v) => ({ value: v, label: r.fundings[v]! }))} />
+      <Field {...common} as="textarea" name="note" label={r.note} hint={f.noHealth} maxlength={300} value={values.note} error={e('note')} />
+    </div>
+  </FormShell>
+</Page>

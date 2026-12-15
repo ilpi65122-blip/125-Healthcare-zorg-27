@@ -1,0 +1,98 @@
+---
+import { site } from '../data/site';
+import { t, href, switchLang, locales, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const path = Astro.url.pathname;
+const links = [
+  ['/support/', d.nav.support],
+  ['/referrers/', d.nav.referrers],
+  ['/families/', d.nav.families],
+  ['/work-with-us/', d.nav.work],
+  ['/about/', d.nav.about],
+  ['/contact/', d.nav.contact],
+] as const;
+const current = (p: string) => path.startsWith(href(lang, p));
+---
+<header class="hdr" data-open="false">
+  <div class="hdr__in">
+    <a class="glass logo" href={href(lang, '/')} aria-label={`${site.name}, home`}>
+      <span class="logo__heavy">{site.wordmark.heavy.slice(0, 4)}<span class="logo__i">I</span>{site.wordmark.heavy.slice(5)}</span><span class="logo__light">{site.wordmark.light}</span>
+    </a>
+    <nav class="glass nav" id="site-nav" aria-label={d.nav.main}>
+      <ul>
+        {links.map(([p, label]) => (
+          <li><a href={href(lang, p)} aria-current={current(p) ? 'page' : undefined}>{label}</a></li>
+        ))}
+      </ul>
+    </nav>
+    <div class="right">
+      <ul class="glass langs" aria-label={d.nav.language}>
+        {locales.map((l) => (
+          <li><a href={switchLang(path, l)} hreflang={l} lang={l} aria-current={l === lang ? 'true' : undefined}><abbr title={l === 'en' ? 'English' : 'Nederlands'}>{l.toUpperCase()}</abbr></a></li>
+        ))}
+      </ul>
+      <a class="pill pill--primary cta" href={href(lang, '/refer/')}>{d.cta.refer}<span class="dot" aria-hidden="true"></span></a>
+      <button class="glass burger" type="button" aria-controls="site-nav" aria-expanded="false" data-label-open={d.nav.menu} data-label-close={d.nav.close}>
+        <span class="burger__bars" aria-hidden="true"></span><span class="burger__txt">{d.nav.menu}</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const hdr = document.querySelector<HTMLElement>('.hdr');
+  const btn = hdr?.querySelector<HTMLButtonElement>('.burger');
+  btn?.addEventListener('click', () => {
+    const open = hdr!.dataset.open !== 'true';
+    hdr!.dataset.open = String(open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.querySelector('.burger__txt')!.textContent = open ? btn.dataset.labelClose! : btn.dataset.labelOpen!;
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && hdr?.dataset.open === 'true') btn?.click(); });
+  const onScroll = () => hdr?.classList.toggle('is-scrolled', window.scrollY > 40);
+  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+</script>
+
+<style>
+  .hdr { position: fixed; inset: 0 0 auto 0; z-index: 50; padding: 12px var(--pad); pointer-events: none; }
+  .hdr__in { max-width: var(--max); margin-inline: auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .hdr a, .hdr button, .hdr nav { pointer-events: auto; }
+  .glass {
+    background: var(--glass); border: 1px solid var(--hairline); border-radius: var(--pill);
+    backdrop-filter: blur(14px) saturate(140%); -webkit-backdrop-filter: blur(14px) saturate(140%); color: #fff;
+  }
+  .hdr.is-scrolled .glass { background: #0f2b47eb; }
+  .hdr.is-scrolled .cta { box-shadow: 0 0 0 2px #ffffffcc; }
+  .logo { display: inline-flex; align-items: baseline; gap: 5px; padding: 10px 16px; min-height: 44px; text-decoration: none; font-size: 14px; letter-spacing: .02em; border-radius: 10px; }
+  .logo__heavy { font-family: var(--display); font-variation-settings: 'wdth' 80; font-weight: 800; }
+  .logo__i { color: var(--coral); }
+  .logo__light { font-weight: 400; opacity: .9; }
+  .nav ul, .langs { list-style: none; margin: 0; padding: 0; display: flex; }
+  .nav ul { padding: 4px; gap: 2px; }
+  .nav a { display: block; padding: 8px 12px; min-height: 36px; border-radius: var(--pill); color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .nav a:hover { background: #ffffff1f; }
+  .nav a[aria-current='page'] { background: #ffffff26; box-shadow: inset 0 -2px 0 var(--coral); }
+  .right { display: flex; align-items: center; gap: 10px; }
+  .langs { padding: 4px; gap: 2px; }
+  .langs a { display: grid; place-items: center; min-width: 36px; min-height: 36px; border-radius: var(--pill); color: #ffffffb0; text-decoration: none; font-size: 13px; font-weight: 800; }
+  .langs a[aria-current='true'] { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .langs abbr { text-decoration: none; }
+  .cta { font-size: 14px; }
+  .burger { display: none; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; font: 800 14px var(--font); cursor: pointer; }
+  .burger__bars, .burger__bars::before, .burger__bars::after { display: block; width: 16px; height: 2px; background: #fff; border-radius: 2px; position: relative; content: ''; }
+  .burger__bars::before { position: absolute; top: -5px; } .burger__bars::after { position: absolute; top: 5px; }
+
+  @media (max-width: 1120px) {
+    .burger { display: inline-flex; }
+    .nav { position: fixed; inset: 72px var(--pad) auto var(--pad); border-radius: 20px; display: none; }
+    .hdr[data-open='true'] .nav { display: block; }
+    .nav ul { flex-direction: column; padding: 10px; }
+    .nav a { font-size: 17px; padding: 12px 16px; min-height: 44px; }
+  }
+  @media (max-width: 640px) {
+    .cta { display: none; }
+    .logo__light { display: none; }
+  }
+</style>

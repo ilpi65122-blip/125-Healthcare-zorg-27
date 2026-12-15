@@ -1,0 +1,91 @@
+---
+/** Dusk over a Dutch street: a path runs from a family home (left) to an own front door (right). */
+---
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="h-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b2139"/>
+      <stop offset=".38" stop-color="#163a5f"/>
+      <stop offset=".62" stop-color="#3f6b92"/>
+      <stop offset=".76" stop-color="#d98a6a"/>
+      <stop offset=".86" stop-color="#ffd9a0"/>
+    </linearGradient>
+    <radialGradient id="h-sun" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#fff1d6"/>
+      <stop offset=".35" stop-color="#ffd9a0" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffd9a0" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="h-ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#173d63"/>
+      <stop offset="1" stop-color="#0a1f35"/>
+    </linearGradient>
+    <linearGradient id="h-win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffe7b8"/>
+      <stop offset="1" stop-color="#f6b867"/>
+    </linearGradient>
+    <filter id="h-glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="10"/></filter>
+  </defs>
+  <rect width="1600" height="900" fill="url(#h-sky)"/>
+  <g fill="#fff" opacity=".75">
+    <circle cx="140" cy="90" r="1.6"/><circle cx="380" cy="160" r="1.2"/><circle cx="610" cy="70" r="1.4"/><circle cx="930" cy="130" r="1.1"/>
+    <circle cx="1180" cy="60" r="1.6"/><circle cx="1420" cy="150" r="1.2"/><circle cx="1520" cy="80" r="1"/><circle cx="760" cy="210" r="1"/>
+  </g>
+  <!-- soft clouds -->
+  <g fill="#ffd9a0" opacity=".12" filter="url(#h-glow)">
+    <ellipse cx="300" cy="420" rx="260" ry="26"/><ellipse cx="1220" cy="380" rx="300" ry="22"/><ellipse cx="820" cy="470" rx="220" ry="16"/>
+  </g>
+  <circle cx="820" cy="640" r="260" fill="url(#h-sun)"/>
+  <!-- far skyline: canal-house gables and a church tower -->
+  <path fill="#24507a" opacity=".85" d="M0 640V560h40v-30l20-22 20 22v30h30v-50l25-28 25 28v50h40v-20h60v-46l30-30 30 30v66h40v-36l22-24 22 24v36h46v-70h10v-60l10-40 10 40v60h10v70h50v-30l26-26 26 26v30h60v-44l24-26 24 26v44h40v-24h70v-40l30-28 30 28v40h46v-56l26-30 26 30v56h40v-30l24-22 24 22v30h60v-46l28-30 28 30v46h50v-20h60v-36l26-24 26 24v36h40v-48l30-30 30 30v48h46v-30l22-20 22 20v30h70v80z"/>
+  <!-- mid row houses -->
+  <g fill="#1a4369">
+    <path d="M440 700V560l40-44 40 44v140z"/><path d="M520 700V548l46-50 46 50v152z"/><path d="M612 700V580l38-40 38 40v120z"/>
+    <path d="M900 700V570l42-46 42 46v130z"/><path d="M984 700V552l48-52 48 52v148z"/><path d="M1080 700V586l36-38 36 38v114z"/>
+  </g>
+  <g fill="url(#h-win)" opacity=".9">
+    <rect x="466" y="590" width="14" height="20" rx="2"/><rect x="552" y="580" width="14" height="22" rx="2"/><rect x="580" y="620" width="14" height="22" rx="2"/>
+    <rect x="636" y="610" width="12" height="18" rx="2"/><rect x="930" y="600" width="14" height="20" rx="2"/><rect x="1016" y="584" width="14" height="22" rx="2"/>
+    <rect x="1044" y="630" width="14" height="22" rx="2"/><rect x="1106" y="616" width="12" height="18" rx="2"/>
+  </g>
+  <!-- ground -->
+  <path d="M0 690C300 670 600 700 800 694s520-26 800-6V900H0z" fill="url(#h-ground)"/>
+
+  <!-- left: family home -->
+  <g>
+    <path d="M110 760V560l150-120 150 120v200z" fill="#0f2f4f"/>
+    <path d="M92 572l168-140 168 140" fill="none" stroke="#d94c3d" stroke-width="10" stroke-linejoin="round"/>
+    <rect x="320" y="470" width="26" height="60" fill="#0f2f4f"/>
+    <rect x="150" y="600" width="60" height="56" rx="4" fill="url(#h-win)"/><path d="M180 600v56M150 628h60" stroke="#0f2f4f" stroke-width="4"/>
+    <rect x="300" y="600" width="60" height="56" rx="4" fill="url(#h-win)"/><path d="M330 600v56M300 628h60" stroke="#0f2f4f" stroke-width="4"/>
+    <rect x="232" y="520" width="56" height="40" rx="4" fill="url(#h-win)" opacity=".8"/>
+    <rect x="234" y="672" width="52" height="88" rx="4" fill="#ffd9a0"/>
+    <ellipse cx="260" cy="770" rx="110" ry="14" fill="#ffd9a0" opacity=".25" filter="url(#h-glow)"/>
+  </g>
+  <!-- right: own front door, small apartment -->
+  <g>
+    <path d="M1180 770V520h300v250z" fill="#0f2f4f"/>
+    <path d="M1166 524h328" stroke="#26507a" stroke-width="12"/>
+    <g fill="url(#h-win)">
+      <rect x="1214" y="560" width="54" height="50" rx="4"/><rect x="1300" y="560" width="54" height="50" rx="4" opacity=".55"/><rect x="1390" y="560" width="54" height="50" rx="4"/>
+      <rect x="1390" y="650" width="54" height="50" rx="4" opacity=".7"/>
+    </g>
+    <rect x="1290" y="660" width="70" height="110" rx="6" fill="#d94c3d"/>
+    <circle cx="1346" cy="718" r="4" fill="#ffd9a0"/>
+    <path d="M1276 652h98" stroke="#ffd9a0" stroke-width="6" stroke-linecap="round"/>
+    <rect x="1220" y="690" width="30" height="40" rx="15" fill="#2c6b4f"/><rect x="1400" y="700" width="26" height="34" rx="13" fill="#2c6b4f"/>
+    <ellipse cx="1325" cy="782" rx="120" ry="14" fill="#ffd9a0" opacity=".25" filter="url(#h-glow)"/>
+  </g>
+  <!-- trees -->
+  <g fill="#123657">
+    <rect x="560" y="700" width="8" height="60"/><circle cx="564" cy="690" r="34"/>
+    <rect x="1040" y="700" width="8" height="58"/><circle cx="1044" cy="688" r="30"/>
+  </g>
+  <!-- street lamps -->
+  <g>
+    <path d="M760 790V660" stroke="#0a1f35" stroke-width="5"/><circle cx="760" cy="656" r="9" fill="#fff1d6"/><circle cx="760" cy="656" r="30" fill="#ffd9a0" opacity=".35" filter="url(#h-glow)"/>
+  </g>
+  <!-- the path -->
+  <path id="hero-path-band" d="M260 772C420 830 520 860 700 842S980 770 1120 800 1260 790 1325 772" fill="none" stroke="#ffd9a0" stroke-opacity=".18" stroke-width="34" stroke-linecap="round"/>
+  <path id="hero-path" d="M260 772C420 830 520 860 700 842S980 770 1120 800 1260 790 1325 772" fill="none" stroke="#ffd9a0" stroke-width="3" stroke-dasharray="2 12" stroke-linecap="round"/>
+  <path id="hero-path-done" d="M260 772C420 830 520 860 700 842S980 770 1120 800 1260 790 1325 772" fill="none" stroke="#d94c3d" stroke-width="5" stroke-linecap="round" pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"/>
+</svg>

@@ -1,0 +1,47 @@
+---
+/** Small illustrated rooms for each situation. No people shown, only the setting. */
+interface Props { variant: string }
+const { variant } = Astro.props;
+---
+<svg class="sit" viewBox="0 0 640 440" role="presentation" aria-hidden="true" focusable="false">
+  <rect width="640" height="440" rx="20" fill="#163a5f"/>
+  <rect x="0" y="320" width="640" height="120" fill="#0f2b47"/>
+  <circle cx="520" cy="110" r="120" fill="#ffd9a0" opacity=".14"/>
+  <rect x="420" y="60" width="150" height="150" rx="8" fill="#3f6b92"/><path d="M495 60v150M420 135h150" stroke="#163a5f" stroke-width="8"/>
+  {variant === 'young-parent' && (
+    <g>
+      <path d="M130 250h170a60 60 0 0 1-60 60h-50a60 60 0 0 1-60-60z" fill="#e3eef8"/>
+      <path d="M130 250a85 85 0 0 1 85-85v85z" fill="#d94c3d"/>
+      <circle cx="160" cy="330" r="20" fill="none" stroke="#e3eef8" stroke-width="8"/><circle cx="270" cy="330" r="20" fill="none" stroke="#e3eef8" stroke-width="8"/>
+      <path d="M300 250l40-50h24" stroke="#e3eef8" stroke-width="8" fill="none" stroke-linecap="round"/>
+      <rect x="400" y="250" width="160" height="70" rx="8" fill="#8a5a3a"/><rect x="420" y="232" width="40" height="18" rx="4" fill="#ffd9a0"/>
+    </g>
+  )}
+  {variant === 'moving-out' && (
+    <g>
+      <rect x="90" y="220" width="130" height="100" rx="4" fill="#c89a62"/><path d="M90 250h130M155 220v30" stroke="#8a5a3a" stroke-width="6"/>
+      <rect x="150" y="140" width="100" height="80" rx="4" fill="#d9ac74"/><path d="M150 166h100" stroke="#8a5a3a" stroke-width="6"/>
+      <rect x="240" y="250" width="110" height="70" rx="4" fill="#c89a62"/>
+      <path d="M430 320V250h110v70" fill="none" stroke="#e3eef8" stroke-width="8"/><rect x="470" y="282" width="30" height="38" fill="#d94c3d"/>
+      <circle cx="560" cy="240" r="10" fill="#ffd9a0"/><path d="M560 250v30" stroke="#ffd9a0" stroke-width="6"/>
+    </g>
+  )}
+  {variant === 'family' && (
+    <g>
+      <path d="M120 260h340l20 20H100z" fill="#8a5a3a"/><path d="M118 280v60M462 280v60" stroke="#5a3a24" stroke-width="10"/>
+      <circle cx="180" cy="250" r="14" fill="#e3eef8"/><circle cx="260" cy="250" r="14" fill="#e3eef8"/><circle cx="340" cy="250" r="14" fill="#e3eef8"/><circle cx="410" cy="250" r="14" fill="#e3eef8"/>
+      <rect x="276" y="216" width="28" height="34" rx="6" fill="#2c6b4f"/>
+      <path d="M520 340v-90h60v90" fill="#d94c3d"/><path d="M520 280h60" stroke="#163a5f" stroke-width="6"/>
+    </g>
+  )}
+  {variant === 'adult' && (
+    <g>
+      <path d="M120 330v-90a40 40 0 0 1 40-40h120a40 40 0 0 1 40 40v90z" fill="#d94c3d"/>
+      <rect x="140" y="270" width="160" height="40" rx="10" fill="#b53a2e"/>
+      <path d="M360 330h150" stroke="#8a5a3a" stroke-width="10"/><path d="M380 330v-60h110v60" fill="#8a5a3a"/>
+      <rect x="400" y="250" width="70" height="20" rx="3" fill="#e3eef8"/><rect x="404" y="236" width="62" height="14" rx="3" fill="#ffd9a0"/>
+      <path d="M545 330v-120" stroke="#0a1f35" stroke-width="5"/><path d="M520 210h50l-10-30h-30z" fill="#ffd9a0"/>
+    </g>
+  )}
+</svg>
+<style>.sit { width: 100%; height: auto; border-radius: 20px; }</style>

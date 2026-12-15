@@ -1,0 +1,30 @@
+---
+import { getEntry, render } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import { locales, t, type Lang } from '../../../i18n/ui';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const entry = (await getEntry('pages', `${lang}/portal`))!;
+const { Content } = await render(entry);
+const d = t(lang);
+// Shell only (docs/06-portal-and-data.md): nothing here reads or stores data. Roles are modelled in src/lib/portal/roles.ts.
+---
+<Page lang={lang} data={entry.data} noindex>
+  <Content />
+  <form class="signin" aria-describedby="signin-off" onsubmit="return false">
+    <p id="signin-off" class="off">{lang === 'nl' ? 'Inloggen is nog niet beschikbaar.' : 'Sign-in is not available yet.'}</p>
+    <label for="p-email">Email</label>
+    <input id="p-email" type="email" disabled autocomplete="username" />
+    <label for="p-pass">{lang === 'nl' ? 'Wachtwoord' : 'Password'}</label>
+    <input id="p-pass" type="password" disabled autocomplete="current-password" />
+    <button class="pill pill--primary" type="submit" disabled>{d.cta.signIn}</button>
+  </form>
+</Page>
+<style>
+  .signin { display: grid; gap: 8px; max-width: 420px; margin-top: 32px; padding: 28px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); }
+  .signin label { font-weight: 800; margin-top: 8px; }
+  .signin input { min-height: 48px; padding: 10px 14px; border-radius: 10px; border: 1.5px solid #8ea3b8; font: 400 17px var(--font); background: var(--grey, #eef2f6); }
+  .signin button { margin-top: 16px; justify-self: start; border: 0; opacity: .6; cursor: not-allowed; }
+  .off { font-weight: 600; color: var(--soft); }
+</style>

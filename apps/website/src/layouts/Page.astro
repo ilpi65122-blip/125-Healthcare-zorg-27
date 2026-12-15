@@ -1,0 +1,38 @@
+---
+/** Content page: hero + prose body (from the pages collection) + optional CTA band. */
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PillLink from '../components/ui/PillLink.astro';
+import { href, type Lang } from '../i18n/ui';
+interface Props {
+  lang: Lang;
+  data: { title: string; description: string; kicker: string; h1: string; lead: string; cta?: { label: string; href: string } | undefined; legal?: boolean };
+  noindex?: boolean;
+}
+const { lang, data, noindex } = Astro.props;
+---
+<Base lang={lang} title={data.title} description={data.description} noindex={noindex}>
+  <PageHero kicker={data.kicker} h1={data.h1} lead={data.lead} />
+  <div class="band body">
+    <div class="wrap cols">
+      <div class:list={['prose', { legal: data.legal }]}><slot /></div>
+      <slot name="aside" />
+    </div>
+  </div>
+  {data.cta && (
+    <section class="band band--sky ctaband">
+      <div class="wrap row">
+        <p class="display">{data.title}</p>
+        <PillLink href={href(lang, data.cta.href)}>{data.cta.label}</PillLink>
+      </div>
+    </section>
+  )}
+</Base>
+<style>
+  .body { padding-block: clamp(56px, 7vw, 100px); }
+  .cols { display: grid; gap: 48px; }
+  .legal :global(blockquote) { border: 2px dashed var(--coral-ink); background: #fdf0ee; font-weight: 600; }
+  .ctaband { padding-block: 56px; }
+  .row { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .row .display { font-size: clamp(28px, 3.4vw, 44px); }
+</style>

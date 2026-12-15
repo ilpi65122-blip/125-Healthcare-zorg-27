@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import PillLink from '../components/ui/PillLink.astro';
+import { href } from '../i18n/ui';
+---
+<Base lang="en" title="Page not found" noindex>
+  <PageHero kicker="404" h1="Page not found." lead="This page does not exist (any more). Pagina niet gevonden.">
+    <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><PillLink href={href('en')}>Home (EN)</PillLink><PillLink href={href('nl')} variant="ghost">Home (NL)</PillLink></div>
+  </PageHero>
+</Base>

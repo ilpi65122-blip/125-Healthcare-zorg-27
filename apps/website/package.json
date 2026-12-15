@@ -1,0 +1,26 @@
+{
+  "name": "zorg27-website",
+  "type": "module",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:legal": "node scripts/check-legal-todos.mjs",
+    "start": "node ./dist/server/entry.mjs",
+    "build:pages": "PAGES=true PUBLIC_STATIC_PREVIEW=true astro build"
+  },
+  "dependencies": {
+    "@astrojs/node": "^11.2.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/figtree": "^5.3.1",
+    "astro": "^7.5.2"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^26.6.12",
+    "typescript": "^6.0.3"
+  }
+}

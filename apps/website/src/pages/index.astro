@@ -1,0 +1,27 @@
+---
+/**
+ * `/` -> `/nl/` when the browser prefers Dutch, otherwise `/en/`.
+ * Server build: redirects on Accept-Language. Static preview: a tiny page that redirects in the browser.
+ */
+import { href, isStaticPreview } from '../i18n/ui';
+export const prerender = false;
+if (!isStaticPreview) {
+  const al = (Astro.request.headers.get('accept-language') ?? '').trim().toLowerCase();
+  return Astro.redirect(al.startsWith('nl') ? href('nl') : href('en'), 302);
+}
+const en = href('en');
+const nl = href('nl');
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zorginstellingen Service</title>
+    <meta http-equiv="refresh" content={`0; url=${en}`} />
+    <script is:inline define:vars={{ en, nl }}>
+      location.replace((navigator.language || '').toLowerCase().startsWith('nl') ? nl : en);
+    </script>
+  </head>
+  <body><p><a href={en}>English</a> · <a href={nl}>Nederlands</a></p></body>
+</html>

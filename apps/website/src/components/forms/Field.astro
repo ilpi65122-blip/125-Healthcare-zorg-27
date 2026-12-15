@@ -1,0 +1,40 @@
+---
+/** Labelled form control with hint and inline error. 44px targets, errors linked via aria-describedby. */
+interface Option { value: string; label: string }
+interface Props {
+  name: string; label: string; type?: astroHTML.JSX.HTMLInputTypeAttribute; required?: boolean; optionalLabel?: string; requiredLabel?: string;
+  value?: string; error?: string; hint?: string; options?: Option[]; choose?: string; maxlength?: number;
+  autocomplete?: string; as?: 'input' | 'select' | 'textarea' | 'radios';
+}
+const { name, label, type = 'text', required = false, optionalLabel = 'optional', requiredLabel = 'required', value = '', error, hint, options = [], choose = 'Choose…', maxlength, autocomplete, as = 'input' } = Astro.props;
+const id = `f-${name}`;
+const describedBy = [hint && `${id}-hint`, error && `${id}-err`].filter(Boolean).join(' ') || undefined;
+---
+{as === 'radios' ? (
+  <fieldset class:list={['field', { 'has-error': error }]} aria-describedby={describedBy}>
+    <legend>{label} {required ? <span class="req">({requiredLabel})</span> : <span class="opt">({optionalLabel})</span>}</legend>
+    {hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
+    {error && <p class="err" id={`${id}-err`}>{error}</p>}
+    <div class="radios">
+      {options.map((o) => (
+        <label class="radio"><input type="radio" name={name} value={o.value} checked={value === o.value} required={required} /> <span>{o.label}</span></label>
+      ))}
+    </div>
+  </fieldset>
+) : (
+  <div class:list={['field', { 'has-error': error }]}>
+    <label for={id}>{label} {required ? <span class="req">({requiredLabel})</span> : <span class="opt">({optionalLabel})</span>}</label>
+    {hint && <p class="hint" id={`${id}-hint`}>{hint}</p>}
+    {error && <p class="err" id={`${id}-err`}>{error}</p>}
+    {as === 'select' ? (
+      <select id={id} name={name} required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={describedBy}>
+        <option value="">{choose}</option>
+        {options.map((o) => <option value={o.value} selected={value === o.value}>{o.label}</option>)}
+      </select>
+    ) : as === 'textarea' ? (
+      <textarea id={id} name={name} rows="5" maxlength={maxlength} required={required} aria-invalid={error ? 'true' : undefined} aria-describedby={describedBy}>{value}</textarea>
+    ) : (
+      <input id={id} name={name} type={type} value={value} maxlength={maxlength} required={required} autocomplete={autocomplete} aria-invalid={error ? 'true' : undefined} aria-describedby={describedBy} />
+    )}
+  </div>
+)}

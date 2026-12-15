@@ -1,0 +1,72 @@
+---
+/** Wraps a public form: error summary, honeypot, signed time token, consent, submit. */
+import { issueToken } from '../../lib/forms/spam';
+import { formsUi } from '../../i18n/forms';
+import { href, isStaticPreview, type Lang } from '../../i18n/ui';
+import { site } from '../../data/site';
+interface Props { lang: Lang; errors?: Record<string, string>; labels?: Record<string, string>; formError?: string; submit: string; consentValue?: string }
+const { lang, errors = {}, labels = {}, formError, submit, consentValue } = Astro.props;
+const f = formsUi[lang];
+const errKeys = Object.keys(errors);
+---
+<form method="post" class="form" novalidate data-preview={isStaticPreview ? 'true' : undefined}>
+  {isStaticPreview && <p class="preview" role="note">{f.preview} <a href={`mailto:${site.email}`}>{site.email}</a></p>}
+  {(errKeys.length > 0 || formError) && (
+    <div class="summary" role="alert" tabindex="-1" id="form-errors">
+      {formError ? <p>{formError}</p> : <>
+        <p><strong>{f.errorsTitle}</strong></p>
+        <ul>{errKeys.map((k) => <li><a href={`#f-${k}`}>{labels[k] ?? k}: {f.errors[errors[k]!]}</a></li>)}</ul>
+      </>}
+    </div>
+  )}
+  <slot />
+  <div class="hp" aria-hidden="true">
+    <label for="f-website">{f.honeypot}</label>
+    <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+  </div>
+  <input type="hidden" name="t" value={issueToken()} />
+  <div class:list={['field', 'consent', { 'has-error': errors.consent }]}>
+    {errors.consent && <p class="err" id="f-consent-err">{f.errors[errors.consent]}</p>}
+    <label class="check">
+      <input id="f-consent" type="checkbox" name="consent" value="yes" required checked={consentValue === 'yes'} aria-describedby={errors.consent ? 'f-consent-err' : undefined} />
+      <span>{f.consent} <a href={href(lang, '/privacy/')}>{f.privacyLink}</a>. <span class="req">({f.required})</span></span>
+    </label>
+  </div>
+  <button class="pill pill--primary submit" type="submit" disabled={isStaticPreview}>{submit}<span class="dot" aria-hidden="true"></span></button>
+</form>
+<script>
+  document.getElementById('form-errors')?.focus();
+</script>
+<style>
+  .form { display: grid; gap: 22px; max-width: 760px; }
+  .preview { padding: 16px 20px; border-radius: 12px; background: var(--warm); font-weight: 600; }
+  .preview a { color: var(--ink); }
+  .submit:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+  .summary { padding: 18px 20px; border-radius: 12px; border: 2px solid var(--coral-ink); background: #fdf0ee; }
+  .summary ul { margin: 8px 0 0; padding-left: 20px; }
+  .summary a { color: var(--coral-ink); font-weight: 600; }
+  .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+  .submit { justify-self: start; min-height: 52px; font-size: 16px; border: 0; }
+  .check { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+  .check input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--coral); }
+  .check a { color: var(--coral-ink); font-weight: 600; }
+  :global(.form .field) { display: grid; gap: 6px; border: 0; padding: 0; margin: 0; min-width: 0; }
+  :global(.form .field label), :global(.form .field legend) { font-weight: 800; padding: 0; }
+  :global(.form .req), :global(.form .opt) { font-weight: 400; color: var(--soft); font-size: 14px; }
+  :global(.form .hint) { font-size: 15px; color: var(--soft); }
+  :global(.form .err) { font-size: 15px; color: var(--coral-ink); font-weight: 600; }
+  :global(.form input:not([type=checkbox]):not([type=radio])), :global(.form select), :global(.form textarea) {
+    width: 100%; min-height: 48px; padding: 10px 14px; font: 400 17px var(--font); color: var(--ink);
+    background: var(--paper); border: 1.5px solid #8ea3b8; border-radius: 10px;
+  }
+  :global(.form textarea) { min-height: 120px; resize: vertical; }
+  :global(.form .has-error input), :global(.form .has-error select), :global(.form .has-error textarea) { border-color: var(--coral-ink); border-width: 2px; }
+  :global(.form .radios) { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+  :global(.form .radio) { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 16px; border: 1.5px solid #8ea3b8; border-radius: var(--pill); cursor: pointer; font-weight: 600 !important; }
+  :global(.form .radio input) { width: 20px; height: 20px; accent-color: var(--coral); margin: 0; }
+  :global(.form .radio:has(input:checked)) { border-color: var(--deep); background: var(--sky); }
+  :global(.form .group) { display: grid; gap: 22px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+  :global(.form .group > h2) { font-size: 22px; }
+  :global(.form .row) { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  @media (max-width: 640px) { :global(.form .row) { grid-template-columns: 1fr; } }
+</style>

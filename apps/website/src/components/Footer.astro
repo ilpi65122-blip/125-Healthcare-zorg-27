@@ -1,0 +1,64 @@
+---
+import { site } from '../data/site';
+import { regions } from '../data/regions';
+import { t, href, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const year = new Date().getFullYear();
+---
+<footer class="ftr on-dark">
+  <div class="wrap grid">
+    <div>
+      <p class="brand"><span class="display">{site.wordmark.heavy}</span> {site.wordmark.light}</p>
+      <p class="muted">{d.footer.tagline}</p>
+      <p class="muted small">{d.footer.status}</p>
+      <p class="contact"><a href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <> · <a href={`tel:${site.phone}`}>{site.phone}</a></>}</p>
+    </div>
+    <div>
+      <h2 class="fh">{d.nav.main}</h2>
+      <ul>
+        <li><a href={href(lang, '/support/')}>{d.nav.support}</a></li>
+        <li><a href={href(lang, '/referrers/')}>{d.nav.referrers}</a></li>
+        <li><a href={href(lang, '/families/')}>{d.nav.families}</a></li>
+        <li><a href={href(lang, '/work-with-us/')}>{d.nav.work}</a></li>
+        <li><a href={href(lang, '/about/')}>{d.nav.about}</a></li>
+        <li><a href={href(lang, '/contact/')}>{d.nav.contact}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="fh">{d.footer.regions}</h2>
+      {regions.length ? <ul>{regions.map((r) => <li>{r.name}</li>)}</ul> : <p class="muted">{d.footer.regionsPending}</p>}
+    </div>
+    <div>
+      <h2 class="fh">{d.footer.legal}</h2>
+      <ul>
+        <li><a href={href(lang, '/privacy/')}>{d.footer.privacy}</a></li>
+        <li><a href={href(lang, '/complaints/')}>{d.footer.complaints}</a></li>
+        <li><a href={href(lang, '/imprint/')}>{d.footer.imprint}</a></li>
+        <li><a href={href(lang, '/portal/')}>{d.footer.portal}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap base">
+    <p>© {year} {site.name}</p>
+    <p>{d.footer.illustrations}</p>
+  </div>
+</footer>
+<style>
+  .ftr { background: var(--deep-2); padding-top: 72px; }
+  .grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+  .brand { font-size: 22px; margin-bottom: 12px; }
+  .brand .display { font-variation-settings: 'wdth' 80; }
+  .muted { color: #b9c8d8; max-width: 44ch; }
+  .small { font-size: 14px; margin-top: 8px; }
+  .contact { margin-top: 18px; font-weight: 600; }
+  .fh { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); margin-bottom: 14px; }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li a { display: inline-block; padding: 6px 0; min-height: 32px; color: #e6eef6; text-decoration: none; }
+  li a:hover { text-decoration: underline; }
+  .contact a { color: #fff; }
+  .base { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 56px; padding-block: 22px; border-top: 1px solid var(--hairline); font-size: 14px; color: #b9c8d8; }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 520px) { .grid { grid-template-columns: 1fr; } }
+</style>

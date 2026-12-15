@@ -1,0 +1,5 @@
+---
+interface Props { href: string; variant?: 'primary' | 'ghost'; class?: string }
+const { href, variant = 'primary', class: cls = '' } = Astro.props;
+---
+<a href={href} class:list={['pill', `pill--${variant}`, cls]}><slot />{variant === 'primary' && <span class="dot" aria-hidden="true" />}</a>

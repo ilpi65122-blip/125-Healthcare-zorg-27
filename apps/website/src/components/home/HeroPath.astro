@@ -1,0 +1,117 @@
+---
+import HeroScene from '../illustrations/HeroScene.astro';
+import { site } from '../../data/site';
+import { t, href, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const h = d.home.hero;
+const heavy = site.wordmark.heavy;
+const iAt = heavy.indexOf('I');
+---
+<section id="path" class="hero on-dark" aria-labelledby="hero-h1" data-steps={JSON.stringify(h.markerSteps)}>
+  <div class="hero__stick">
+    <HeroScene />
+    <div class="shade" aria-hidden="true"></div>
+    <p class="wordmark display" aria-hidden="true">
+      <span class="wm-heavy">{iAt >= 0 ? <>{heavy.slice(0, iAt)}<span class="wm-i"><span class="wm-roof"></span>I</span>{heavy.slice(iAt + 1)}</> : heavy}</span>
+      <span class="wm-light">{site.wordmark.light}</span>
+    </p>
+    <svg class="marker" viewBox="-30 -30 60 60" aria-hidden="true" focusable="false">
+      <circle r="22" fill="#d94c3d" opacity=".25"/><circle r="12" fill="#d94c3d" stroke="#fff" stroke-width="4"/>
+    </svg>
+    <div class="level" aria-hidden="true"><span class="level__k">{h.marker}</span> <span class="level__n">1</span><span class="level__of">/{h.markerSteps.length}</span> <span class="level__t">{h.markerSteps[0]}</span></div>
+    <div class="copy">
+      <h1 id="hero-h1" class="display h1">{h.h1}</h1>
+      <p class="sub">{h.sub}</p>
+      <div class="ctas">
+        <a class="pill pill--primary" href={href(lang, '/refer/')}>{d.cta.refer}<span class="dot" aria-hidden="true"></span></a>
+        <a class="pill pill--ghost" href="#journey">{d.cta.how}</a>
+      </div>
+    </div>
+    <p class="scroll" aria-hidden="true">{d.scroll}</p>
+    <span class="illu-label">{d.illustration}</span>
+  </div>
+</section>
+
+<script>
+  const sec = document.querySelector<HTMLElement>('#path');
+  if (sec) {
+    const svg = sec.querySelector<SVGSVGElement>('svg.scene')!;
+    const path = svg.querySelector<SVGPathElement>('#hero-path')!;
+    const done = svg.querySelector<SVGPathElement>('#hero-path-done')!;
+    const marker = sec.querySelector<SVGSVGElement>('.marker')!;
+    const stick = sec.querySelector<HTMLElement>('.hero__stick')!;
+    const lvN = sec.querySelector('.level__n')!;
+    const lvT = sec.querySelector('.level__t')!;
+    const steps: string[] = JSON.parse(sec.dataset.steps || '[]');
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const len = path.getTotalLength();
+    let ticking = false;
+    const place = (p: number) => {
+      const pt = path.getPointAtLength(len * p);
+      // map SVG coords (xMidYMid slice) to the element box
+      const m = svg.getScreenCTM();
+      if (!m) return;
+      const box = stick.getBoundingClientRect();
+      const x = pt.x * m.a + m.e - box.left;
+      const y = pt.y * m.d + m.f - box.top;
+      marker.style.transform = `translate(${x}px, ${y}px) translate(-50%, -50%)`;
+      done.style.strokeDashoffset = String(1 - p);
+      const i = Math.min(steps.length - 1, Math.floor(p * steps.length * 0.999));
+      lvN.textContent = String(i + 1);
+      lvT.textContent = steps[i] ?? '';
+    };
+    const update = () => {
+      ticking = false;
+      if (reduce) return place(1);
+      const r = sec.getBoundingClientRect();
+      const total = r.height - window.innerHeight;
+      const p = total > 0 ? Math.min(1, Math.max(0, -r.top / total)) : 0;
+      place(0.04 + p * 0.96);
+    };
+    const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+    update();
+    window.addEventListener('scroll', req, { passive: true });
+    window.addEventListener('resize', req);
+  }
+</script>
+
+<style>
+  .hero { position: relative; height: 170vh; background: var(--deep-2); }
+  .hero__stick { position: sticky; top: 0; height: 100vh; min-height: 620px; overflow: hidden; }
+  .hero :global(.scene) { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .shade { position: absolute; inset: 0; background: linear-gradient(90deg, #0a1f35cc 0%, #0a1f3566 38%, #0a1f3500 60%), linear-gradient(0deg, #0a1f35b3 0%, #0a1f3500 35%); }
+  .wordmark {
+    position: absolute; left: 0; right: 0; top: clamp(92px, 15vh, 150px); margin: 0; text-align: center;
+    font-size: min(6.1vw, 124px); line-height: .9; color: #fff; letter-spacing: -0.015em; white-space: nowrap;
+    text-shadow: 0 8px 40px #0a1f3555;
+  }
+  .wm-heavy { font-variation-settings: 'wdth' 75; }
+  .wm-light { font-weight: 300; font-variation-settings: 'wdth' 100; margin-left: .18em; }
+  .wm-i { position: relative; color: var(--coral); display: inline-block; }
+  .wm-roof { position: absolute; left: 50%; top: -.42em; width: .62em; height: .3em; transform: translateX(-50%); }
+  .wm-roof::before { content: ''; position: absolute; inset: 0; background: var(--coral); clip-path: polygon(50% 0, 100% 100%, 82% 100%, 50% 30%, 18% 100%, 0 100%); }
+  .marker { position: absolute; left: 0; top: 0; width: 44px; height: 44px; will-change: transform; z-index: 2; }
+  .level {
+    position: absolute; right: var(--pad); top: 46%; z-index: 2;
+    display: flex; align-items: baseline; gap: 8px; padding: 10px 16px; border-radius: var(--pill);
+    background: var(--glass); border: 1px solid var(--hairline); backdrop-filter: blur(10px); font-weight: 800; font-size: 14px;
+  }
+  .level__k { text-transform: uppercase; letter-spacing: .12em; font-size: 12px; color: var(--warm); }
+  .level__n { font-family: var(--display); font-size: 26px; color: #fff; }
+  .level__of { color: #ffffff99; }
+  .level__t { color: #fff; }
+  .copy { position: absolute; left: var(--pad); bottom: clamp(70px, 12vh, 120px); max-width: min(560px, 86vw); z-index: 2; }
+  .copy h1 { font-size: clamp(34px, 3.6vw, 56px); line-height: 1; }
+  .sub { margin-top: 16px; color: #e3ecf5; font-size: 18px; max-width: 46ch; }
+  .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .scroll { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); font-size: 11px; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; color: #ffffffcc; }
+  @media (max-width: 820px) {
+    .wordmark { font-size: 11.5vw; top: 96px; white-space: normal; }
+    .wm-light { display: block; margin: 0; }
+    .level { display: none; }
+    .shade { background: linear-gradient(0deg, #0a1f35f2 0%, #0a1f3599 45%, #0a1f3500 70%); }
+  }
+  @media (prefers-reduced-motion: reduce) { .hero { height: auto; } .hero__stick { position: relative; } }
+</style>
