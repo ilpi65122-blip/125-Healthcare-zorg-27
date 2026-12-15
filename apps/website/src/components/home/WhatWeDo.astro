@@ -1,0 +1,55 @@
+---
+import Icon from '../ui/Icon.astro';
+import { t, href, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const w = t(lang).home.what;
+---
+<section id="services" class="band" aria-labelledby="what-h">
+  <div class="wrap">
+    <div class="top">
+      <div class="reveal">
+        <p class="kicker">{w.kicker}</p>
+        <h2 id="what-h" class="display h2 statement">{w.statement}</h2>
+        <p class="lead">{w.body}</p>
+        <ul class="svc">{w.services.map((s) => <li><Icon name="check" size={20} />{s}</li>)}</ul>
+      </div>
+      <aside class="spec reveal" aria-label={w.spec.title}>
+        <p class="spec__t">{w.spec.title}</p>
+        <dl>{w.spec.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        <p class="spec__n">{w.spec.note}</p>
+      </aside>
+    </div>
+    <ul class="cards">
+      {w.cards.map((c) => (
+        <li class="card reveal">
+          <a href={href(lang, c.href)}>
+            <span class="card__t">{c.title} <Icon name="arrow" size={22} /></span>
+            <span class="card__x">{c.text}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  .top { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .statement { margin: 14px 0 22px; max-width: 16ch; font-size: clamp(38px, 5.4vw, 84px); }
+  .svc { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .svc li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--pill); background: var(--sky); font-weight: 600; }
+  .svc :global(svg) { color: var(--coral-ink); }
+  .spec { background: var(--deep); color: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 30px 60px -30px #0f2b4799; }
+  .spec__t { font-family: var(--display); font-variation-settings: 'wdth' 80; font-weight: 800; text-transform: uppercase; font-size: 24px; margin-bottom: 14px; }
+  .spec dl { margin: 0; }
+  .spec dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--hairline); }
+  .spec dt { color: #b9c8d8; }
+  .spec dd { margin: 0; font-weight: 800; text-align: right; }
+  .spec__n { margin-top: 12px; font-size: 14px; color: #b9c8d8; }
+  .cards { list-style: none; padding: 0; margin: clamp(48px, 7vw, 96px) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 28px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+  .card a:hover { border-color: var(--coral); transform: translateY(-3px); box-shadow: 0 20px 40px -24px #163a5f66; }
+  .card__t { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-variation-settings: 'wdth' 80; font-weight: 800; text-transform: uppercase; font-size: 28px; }
+  .card__t :global(svg) { color: var(--coral); }
+  .card__x { color: var(--soft); }
+  @media (max-width: 900px) { .top, .cards { grid-template-columns: 1fr; } }
+</style>

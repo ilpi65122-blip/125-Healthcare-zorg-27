@@ -1,0 +1,34 @@
+---
+import Base from '../../layouts/Base.astro';
+import HeroPath from '../../components/home/HeroPath.astro';
+import WhatWeDo from '../../components/home/WhatWeDo.astro';
+import HowWeWork from '../../components/home/HowWeWork.astro';
+import ClientJourney from '../../components/home/ClientJourney.astro';
+import WhoWeSupport from '../../components/home/WhoWeSupport.astro';
+import ReferralSteps from '../../components/home/ReferralSteps.astro';
+import QualityBand from '../../components/home/QualityBand.astro';
+import ThreeActors from '../../components/home/ThreeActors.astro';
+import ServiceCarousel from '../../components/home/ServiceCarousel.astro';
+import WhyReferrers from '../../components/home/WhyReferrers.astro';
+import ContactCta from '../../components/home/ContactCta.astro';
+import { locales, t, type Lang } from '../../i18n/ui';
+
+export const getStaticPaths = () => locales.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const d = t(lang);
+---
+<Base lang={lang} title={d.home.title} description={d.home.hero.sub}>
+  <div class="page-home">
+    <HeroPath lang={lang} />
+    <WhatWeDo lang={lang} />
+    <HowWeWork lang={lang} />
+    <ClientJourney lang={lang} />
+    <WhoWeSupport lang={lang} />
+    <ReferralSteps lang={lang} />
+    <QualityBand lang={lang} />
+    <ThreeActors lang={lang} />
+    <ServiceCarousel lang={lang} />
+    <WhyReferrers lang={lang} />
+    <ContactCta lang={lang} />
+  </div>
+</Base>

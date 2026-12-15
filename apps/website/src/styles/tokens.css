@@ -1,0 +1,43 @@
+/* Zorg 27 design tokens. Structure mirrors Excalibur BCR (--max, --pad, --glass, --hairline). */
+:root {
+  /* palette */
+  --deep: #163a5f;        /* harbour blue: hero, dark bands */
+  --deep-2: #0f2b47;      /* shadow side of deep */
+  --sky: #e3eef8;         /* calm surface */
+  --card: #f5f9fc;        /* card surface on white */
+  --paper: #ffffff;
+  --ink: #13253a;         /* body text */
+  --soft: #4a5d72;        /* secondary text */
+  --line: #d5e0ea;        /* rules, borders */
+  --coral: #d94c3d;       /* primary action, marker */
+  --coral-ink: #b53a2e;   /* coral text on white, hover */
+  --warm: #ffd9a0;        /* light in illustrations, highlights */
+
+  /* glass header (from reference) */
+  --glass: #0c1a2b9e;
+  --hairline: #ffffff29;
+
+  /* layout (from reference) */
+  --max: 1600px;
+  --read: 68ch;
+  --pad: clamp(20px, 5vw, 64px);
+  --radius: 16px;
+  --pill: 999px;
+
+  /* type */
+  --font: "Figtree", system-ui, sans-serif;
+  --display: "Archivo Variable", "Archivo", "Arial Narrow", sans-serif;
+  --fs-body: 17px;
+  --fs-h1: clamp(40px, 6vw, 80px);
+  --fs-h2: clamp(30px, 4vw, 52px);
+  --fs-h3: 20px;
+  --lh-body: 1.55;
+  --lh-head: 1.02;
+
+  /* focus */
+  --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--coral);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

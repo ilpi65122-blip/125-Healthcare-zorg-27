@@ -1,0 +1,39 @@
+---
+export const prerender = false;
+import { getEntry, render } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import FormShell from '../../../components/forms/FormShell.astro';
+import Field from '../../../components/forms/Field.astro';
+import { isLang, t } from '../../../i18n/ui';
+import { formsUi } from '../../../i18n/forms';
+import { getCrm, jobRoles } from '../../../lib/crm';
+import { validateJob } from '../../../lib/forms/validate';
+import { handleForm } from '../../../lib/forms/handle';
+
+const lang = Astro.params.lang;
+if (!isLang(lang)) return new Response(null, { status: 404 });
+const entry = (await getEntry('pages', `${lang}/work-with-us`))!;
+const { Content } = await render(entry);
+const f = formsUi[lang];
+const j = f.job;
+const state = await handleForm(Astro, 'job', validateJob, (d) => getCrm().createJobInterest(d), f);
+if (state instanceof Response) return state;
+const { errors, values, formError } = state;
+const e = (k: string) => (errors[k] ? f.errors[errors[k]!] : undefined);
+const common = { requiredLabel: f.required, optionalLabel: f.optional, choose: f.choose };
+---
+<Page lang={lang} data={entry.data}>
+  <Content />
+  <FormShell lang={lang} errors={errors} labels={{ name: j.name, email: j.email, phone: j.phone, role: j.role, registrationNumber: j.registrationNumber, message: j.message, consent: f.privacyLink }} formError={formError} submit={t(lang).cta.apply} consentValue={values.consent}>
+    <div class="row">
+      <Field {...common} name="name" label={j.name} required autocomplete="name" value={values.name} error={e('name')} maxlength={120} />
+      <Field {...common} as="select" name="role" label={j.role} required value={values.role} error={e('role')} options={jobRoles.map((v) => ({ value: v, label: j.roles[v]! }))} />
+    </div>
+    <div class="row">
+      <Field {...common} name="email" type="email" label={j.email} required autocomplete="email" value={values.email} error={e('email')} />
+      <Field {...common} name="phone" type="tel" label={j.phone} required autocomplete="tel" value={values.phone} error={e('phone')} />
+    </div>
+    <Field {...common} name="registrationNumber" label={j.registrationNumber} value={values.registrationNumber} error={e('registrationNumber')} maxlength={40} />
+    <Field {...common} as="textarea" name="message" label={j.message} maxlength={1000} value={values.message} error={e('message')} />
+  </FormShell>
+</Page>

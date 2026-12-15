@@ -1,0 +1,38 @@
+---
+/** Evening kitchen-living room seen through an open doorway: warm light, table, plant, window. */
+---
+<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="i-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14324f"/><stop offset="1" stop-color="#0c233b"/></linearGradient>
+    <radialGradient id="i-lamp" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#ffd9a0" stop-opacity=".7"/><stop offset=".35" stop-color="#f2a66a" stop-opacity=".22"/><stop offset=".7" stop-color="#f2a66a" stop-opacity=".06"/><stop offset="1" stop-color="#f2a66a" stop-opacity="0"/></radialGradient>
+    <linearGradient id="i-floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6b4a33"/><stop offset="1" stop-color="#2a1d14"/></linearGradient>
+    <linearGradient id="i-win" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d5a85"/><stop offset="1" stop-color="#d98a6a"/></linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#i-wall)"/>
+  <!-- floor in perspective -->
+  <path d="M0 900L520 600h560l520 300z" fill="url(#i-floor)"/>
+  <g stroke="#00000033" stroke-width="2"><path d="M800 600v300M660 600 420 900M940 600l240 300M590 600 140 900M1010 600l450 300"/></g>
+  <!-- side walls -->
+  <path d="M0 0h520v600L0 900z" fill="#102a45"/><path d="M1600 0h-520v600l520 300z" fill="#102a45"/>
+  <!-- back wall -->
+  <rect x="520" y="140" width="560" height="460" fill="#18395a"/>
+  <!-- window on back wall -->
+  <rect x="580" y="200" width="200" height="220" rx="6" fill="url(#i-win)"/><path d="M680 200v220M580 310h200" stroke="#18395a" stroke-width="8"/>
+  <!-- open door to the right on back wall -->
+  <rect x="860" y="250" width="150" height="350" fill="#ffd9a0" opacity=".9"/><path d="M1010 250l50-20v390l-50-20z" fill="#d94c3d"/>
+  <!-- lamp and light -->
+  <path d="M800 0v170" stroke="#0a1f35" stroke-width="4"/><path d="M760 200h80l-20-34h-40z" fill="#d94c3d"/>
+  <ellipse cx="800" cy="360" rx="900" ry="620" fill="url(#i-lamp)"/>
+  <!-- table and chairs -->
+  <path d="M600 560h400l40 40H560z" fill="#8a5a3a"/><path d="M590 600v140M1010 600v140" stroke="#5a3a24" stroke-width="12"/>
+  <rect x="680" y="520" width="56" height="40" rx="6" fill="#e3eef8"/><rect x="850" y="530" width="44" height="30" rx="20" fill="#ffd9a0"/>
+  <path d="M500 520v240M500 640h80v120" stroke="#2c4f73" stroke-width="14" fill="none"/>
+  <path d="M1100 520v240M1100 640h-80v120" stroke="#2c4f73" stroke-width="14" fill="none"/>
+  <!-- plant and shelf left -->
+  <rect x="200" y="300" width="220" height="10" fill="#2c4f73" transform="skewY(14)"/>
+  <path d="M300 700c-20-80 0-140 20-160 10 40 0 100-20 160zM300 700c30-60 70-90 100-96-20 40-60 80-100 96zM300 700c-40-40-70-50-100-50 20 30 60 50 100 50z" fill="#2c6b4f"/>
+  <path d="M270 700h60l-10 60h-40z" fill="#d94c3d"/>
+  <!-- calendar on right wall -->
+  <path d="M1200 260l140 40v150l-140-40z" fill="#e3eef8"/><path d="M1200 300l140 40" stroke="#d94c3d" stroke-width="10"/>
+  <g fill="#4a5d72"><circle cx="1230" cy="340" r="5"/><circle cx="1260" cy="348" r="5"/><circle cx="1290" cy="356" r="5"/><circle cx="1230" cy="374" r="5"/><circle cx="1260" cy="382" r="5"/></g>
+</svg>

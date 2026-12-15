@@ -1,0 +1,221 @@
+/**
+ * UI strings and home-page copy per locale.
+ * EN is the source. NL: short interface labels are in Dutch; care and legal wording stays
+ * English until the native-speaker translation lands. Search for TODO(nl-translation).
+ */
+export const locales = ['en', 'nl'] as const;
+export type Lang = (typeof locales)[number];
+export const defaultLang: Lang = 'en';
+
+export const isLang = (v: unknown): v is Lang => typeof v === 'string' && (locales as readonly string[]).includes(v);
+
+const en = {
+  langName: 'English',
+  skip: 'Skip to content',
+  illustration: 'Illustration',
+  scroll: 'Scroll',
+  nav: {
+    support: 'Support',
+    referrers: 'Referrers',
+    families: 'Families',
+    work: 'Work with us',
+    about: 'About',
+    contact: 'Contact',
+    menu: 'Menu',
+    close: 'Close',
+    main: 'Main',
+    language: 'Language',
+  },
+  cta: {
+    refer: 'Refer a client',
+    how: 'How it works',
+    touch: 'Get in touch',
+    callback: 'Request a call back',
+    apply: 'Leave your details',
+    send: 'Send message',
+    submitReferral: 'Submit referral request',
+    signIn: 'Sign in',
+    prev: 'Previous',
+    next: 'Next',
+  },
+  footer: {
+    tagline: 'Practical, personal support at home for young people, parents and adults.',
+    regions: 'Regions',
+    regionsPending: 'Regions are being decided.',
+    legal: 'Legal',
+    privacy: 'Privacy statement',
+    complaints: 'Complaints procedure',
+    imprint: 'Imprint',
+    portal: 'Portal sign-in',
+    illustrations: 'Illustrations are illustrations, not photos of clients.',
+    status: 'Pre-launch. We are preparing to start our services.',
+  },
+  nlNotice: '',
+  home: {
+    title: 'Support at home',
+    hero: {
+      h1: 'Support at home, from the first call to a stable week.',
+      sub: 'Practical and personal support for young people, parents and adults in their own home, with a plan approved by a behavioural scientist.',
+      marker: 'Step',
+      markerSteps: ['First call', 'Intake', 'Plan', 'Daily support', 'Own front door'],
+    },
+    what: {
+      kicker: 'What we do',
+      statement: 'One coach, one plan, one clear daily report.',
+      body: 'We support people at home, for agreed hours each week. The same coach every time, goals in plain words, and a short report after every part of the day.',
+      spec: {
+        title: 'A typical week',
+        rows: [
+          ['Coach', 'One, fixed'],
+          ['Plan', 'Plain language'],
+          ['Reports', 'Morning · afternoon · evening'],
+          ['Where', 'At home'],
+        ],
+        note: 'Hours per week are agreed per client.',
+      },
+      services: ['Home support', 'Parenting support', 'Daily structure', 'Practical life skills'],
+      cards: [
+        { title: 'Referrers', text: 'Refer a young person, parent or adult and hear back from a care professional.', href: '/referrers/' },
+        { title: 'Families', text: 'Have a personal budget? See how choosing us works, step by step.', href: '/families/' },
+        { title: 'Work with us', text: 'Registered youth professional or behavioural scientist? Build something new with us.', href: '/work-with-us/' },
+      ],
+    },
+    how: {
+      title: 'How we work',
+      line: 'One coach per client, a support plan you can read, and a report every morning, afternoon and evening.',
+    },
+    journey: {
+      kicker: 'The client journey',
+      title: 'From first call to a stable home.',
+      steps: [
+        { title: 'Intake', text: 'We meet the client and the referrer, and listen.' },
+        { title: 'Support plan', text: 'Goals in plain words, approved by a behavioural scientist.' },
+        { title: 'Daily support', text: 'The same coach, at agreed hours, with daily reports.' },
+        { title: 'Review', text: 'We check the goals together and adjust the plan.' },
+      ],
+    },
+    who: {
+      kicker: 'Who we support',
+      title: 'Pick a situation.',
+      note: 'Descriptions of typical situations. Not client stories.',
+      items: [
+        { id: 'young-parent', label: 'Young parent', title: 'Young parent with a baby', text: 'Structure, household, appointments, and confidence as a parent.', points: ['Daily rhythm with a baby', 'Household and money', 'Appointments and letters', 'Confidence as a parent'] },
+        { id: 'moving-out', label: 'Moving out', title: 'Young adult moving out', text: 'Money, housing, daily rhythm, and work or school.', points: ['Budget and bills', 'Finding and keeping a home', 'A steady day and night rhythm', 'Work or school'] },
+        { id: 'family', label: 'Family at home', title: 'Family at home', text: 'Routines, parenting support, and calm at home.', points: ['Morning and bedtime routines', 'Parenting support', 'Calm at home', 'Working with school'] },
+        { id: 'adult', label: 'Adult alone', title: 'Adult living alone', text: 'Daily structure, admin, and social contacts.', points: ['Daily structure', 'Admin and post', 'Social contacts', 'Practical skills'] },
+      ],
+    },
+    referral: {
+      kicker: 'For referrers',
+      title: 'From referral to start.',
+      steps: [
+        { title: 'Send the referral form', text: 'A few details about you and the situation. No medical details.' },
+        { title: 'A care professional calls you back', text: 'We discuss the situation by phone.' }, // TODO(content): confirm response time before publishing
+        { title: 'Intake with the client', text: 'We meet the client, together with you if you like.' },
+        { title: 'Support plan and start', text: 'The plan is written, approved and support begins.' },
+      ],
+    },
+    quality: {
+      title: 'Care you can check.',
+      sub: 'Every quality fact appears here only once it is confirmed.',
+      facts: [
+        { claim: 'skjRegisteredStaff', title: 'Registered professionals (SKJ)' },
+        { claim: 'plansApprovedByBehaviouralScientist', title: 'Support plans approved by a behavioural scientist' },
+        { claim: 'dailyReporting', title: 'Reports three times a day' },
+      ],
+      pending: 'Our quality commitments are being prepared and will be listed here once they are in place.',
+    },
+    actors: {
+      kicker: 'The model',
+      title: 'Three parties, one plan.',
+      left: { title: 'Referrer or family', text: 'Asks for support and stays involved.' },
+      middle: { title: 'Coordination', text: 'Intake, the support plan, planning and reporting.' },
+      right: { title: 'Registered professionals', text: 'Deliver the support at home, every day.' },
+      flow: ['Referral', 'Support'],
+    },
+    services: {
+      kicker: 'Services',
+      title: 'What support looks like.',
+      items: [
+        { title: 'Home support', text: 'Support in your own home, for agreed hours per week.', points: ['At home', 'Agreed hours', 'Fixed coach'] },
+        { title: 'Parenting support', text: 'Help with routines, boundaries and confidence as a parent.', points: ['Routines', 'Boundaries', 'Confidence'] },
+        { title: 'Daily structure', text: 'A rhythm for the day that is realistic and holds up.', points: ['Day and night rhythm', 'Planning', 'Appointments'] },
+        { title: 'Practical life skills', text: 'Money, admin, household and finding your way around.', points: ['Money and post', 'Household', 'Getting around'] },
+      ],
+    },
+    why: {
+      title: 'Why referrers work with us',
+      sub: 'One point of contact from first call to review: you always know who is involved and what is planned.',
+      cards: [
+        { icon: 'person', title: 'One fixed coach', text: 'The client sees the same person, not a new face every week.' },
+        { icon: 'doc', title: 'Plans in plain language', text: 'Goals that the client, family and referrer can all read.' },
+        { icon: 'clock', title: 'Daily reporting', text: 'A short report every morning, afternoon and evening.' },
+        { icon: 'wallet', title: 'Personal budget', text: 'Personal budget (PGB) now; municipal contracts are our plan.' },
+        { icon: 'chat', title: 'Close contact', text: 'We keep the referrer informed and involved.' },
+        { icon: 'globe', title: 'English and Dutch', text: 'Support in English and Dutch.' }, // TODO(content): confirm languages
+      ],
+    },
+    contact: {
+      title: 'Need support to start?',
+      sub: 'Tell us who needs help and we will call you back.',
+    },
+  },
+};
+
+export type Dict = typeof en;
+
+const nl: Dict = {
+  ...en,
+  langName: 'Nederlands',
+  skip: 'Naar de inhoud',
+  illustration: 'Illustratie',
+  scroll: 'Scroll',
+  nav: {
+    support: 'Ondersteuning',
+    referrers: 'Verwijzers',
+    families: 'Gezinnen',
+    work: 'Werken bij',
+    about: 'Over ons',
+    contact: 'Contact',
+    menu: 'Menu',
+    close: 'Sluiten',
+    main: 'Hoofdmenu',
+    language: 'Taal',
+  },
+  cta: {
+    refer: 'Cliënt aanmelden',
+    how: 'Hoe het werkt',
+    touch: 'Neem contact op',
+    callback: 'Bel mij terug',
+    apply: 'Laat je gegevens achter',
+    send: 'Bericht versturen',
+    submitReferral: 'Aanmelding versturen',
+    signIn: 'Inloggen',
+    prev: 'Vorige',
+    next: 'Volgende',
+  },
+  footer: {
+    ...en.footer, // TODO(nl-translation): tagline, status, illustrations line
+    regions: 'Regio’s',
+    legal: 'Juridisch',
+    privacy: 'Privacyverklaring',
+    complaints: 'Klachtenregeling',
+    imprint: 'Colofon',
+    portal: 'Inloggen portaal',
+  },
+  nlNotice: 'De Nederlandse vertaling volgt. Tot die tijd staat een deel van de tekst in het Engels.',
+  // TODO(nl-translation): all home copy. Care wording is translated by a native speaker, never machine-translated.
+  home: en.home,
+};
+
+export const ui: Record<Lang, Dict> = { en, nl };
+export const t = (lang: Lang): Dict => ui[lang];
+
+/** Build a locale-prefixed path: href('nl', '/support/') -> '/nl/support/'. */
+export const href = (lang: Lang, path = '/'): string => `/${lang}${path.startsWith('/') ? path : `/${path}`}`;
+
+/** Swap the locale prefix of the current path, keeping the page. */
+export const switchLang = (pathname: string, to: Lang): string => {
+  const rest = pathname.replace(/^\/(en|nl)(?=\/|$)/, '');
+  return href(to, rest || '/');
+};

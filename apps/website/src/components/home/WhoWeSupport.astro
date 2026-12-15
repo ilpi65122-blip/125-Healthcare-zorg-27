@@ -1,0 +1,76 @@
+---
+import SituationScene from '../illustrations/SituationScene.astro';
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const w = d.home.who;
+---
+<section id="who" class="band band--sky" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <p class="kicker">{w.kicker}</p>
+        <h2 id="who-h" class="display h2">{w.title}</h2>
+      </div>
+      <div class="tabs" role="tablist" aria-labelledby="who-h">
+        {w.items.map((it, i) => (
+          <button role="tab" id={`tab-${it.id}`} aria-controls={`panel-${it.id}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{it.label}</button>
+        ))}
+      </div>
+    </div>
+    {w.items.map((it, i) => (
+      <div class="panel" role="tabpanel" id={`panel-${it.id}`} aria-labelledby={`tab-${it.id}`} hidden={i !== 0} tabindex="0">
+        <div class="art"><SituationScene variant={it.id} /><span class="illu-label">{d.illustration}</span></div>
+        <div class="txt">
+          <h3 class="display">{it.title}</h3>
+          <p class="lead">{it.text}</p>
+          <ul>{it.points.map((p) => <li><Icon name="check" size={20} />{p}</li>)}</ul>
+          <p class="note">{w.note}</p>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
+<script>
+  const list = document.querySelector<HTMLElement>('#who [role=tablist]');
+  if (list) {
+    const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const select = (tab: HTMLButtonElement, focus = true) => {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute('aria-selected', String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => select(tab, false));
+      tab.addEventListener('keydown', (e) => {
+        const keys: Record<string, number> = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 };
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        select(tabs[(keys[e.key]! + tabs.length) % tabs.length]!);
+      });
+    });
+  }
+</script>
+<style>
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 40px; }
+  .head h2 { margin-top: 12px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: var(--pill); background: var(--paper); border: 1px solid var(--line); }
+  .tabs button { min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--pill); background: transparent; font: 800 15px var(--font); color: var(--ink); cursor: pointer; }
+  .tabs button:hover { background: var(--sky); }
+  .tabs button[aria-selected='true'] { background: var(--deep); color: #fff; }
+  .panel { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
+  .panel[hidden] { display: none; }
+  .art { position: relative; }
+  .txt h3 { font-size: clamp(32px, 3.6vw, 52px); margin-bottom: 14px; }
+  .txt ul { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 10px; }
+  .txt li { display: flex; gap: 10px; align-items: center; font-weight: 600; }
+  .txt li :global(svg) { color: var(--coral-ink); flex: none; }
+  .note { font-size: 14px; color: var(--soft); }
+  @media (max-width: 900px) { .panel { grid-template-columns: 1fr; } }
+</style>

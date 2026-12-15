@@ -1,0 +1,41 @@
+---
+export const prerender = false;
+import { getEntry, render } from 'astro:content';
+import Page from '../../../layouts/Page.astro';
+import FormShell from '../../../components/forms/FormShell.astro';
+import Field from '../../../components/forms/Field.astro';
+import { isLang, t } from '../../../i18n/ui';
+import { formsUi } from '../../../i18n/forms';
+import { site } from '../../../data/site';
+import { getCrm, topics } from '../../../lib/crm';
+import { validateContact } from '../../../lib/forms/validate';
+import { handleForm } from '../../../lib/forms/handle';
+
+const lang = Astro.params.lang;
+if (!isLang(lang)) return new Response(null, { status: 404 });
+const entry = (await getEntry('pages', `${lang}/contact`))!;
+const { Content } = await render(entry);
+const f = formsUi[lang];
+const c = f.contact;
+const state = await handleForm(Astro, 'contact', validateContact, (d) => getCrm().createContactMessage(d), f);
+if (state instanceof Response) return state;
+const { errors, values, formError } = state;
+const e = (k: string) => (errors[k] ? f.errors[errors[k]!] : undefined);
+const common = { requiredLabel: f.required, optionalLabel: f.optional, choose: f.choose };
+---
+<Page lang={lang} data={entry.data}>
+  <Content />
+  <p class="direct"><a href={`mailto:${site.email}`}>{site.email}</a>{site.phone && <> · <a href={`tel:${site.phone}`}>{site.phone}</a></>}</p>
+  <FormShell lang={lang} errors={errors} labels={{ name: c.name, email: c.email, phone: c.phone, topic: c.topic, message: c.message, consent: f.privacyLink }} formError={formError} submit={t(lang).cta.send} consentValue={values.consent}>
+    <div class="row">
+      <Field {...common} name="name" label={c.name} required autocomplete="name" value={values.name} error={e('name')} maxlength={120} />
+      <Field {...common} as="select" name="topic" label={c.topic} required value={values.topic} error={e('topic')} options={topics.map((v) => ({ value: v, label: c.topics[v]! }))} />
+    </div>
+    <div class="row">
+      <Field {...common} name="email" type="email" label={c.email} required autocomplete="email" value={values.email} error={e('email')} />
+      <Field {...common} name="phone" type="tel" label={c.phone} autocomplete="tel" value={values.phone} error={e('phone')} />
+    </div>
+    <Field {...common} as="textarea" name="message" label={c.message} hint={f.noHealth} required maxlength={1000} value={values.message} error={e('message')} />
+  </FormShell>
+</Page>
+<style>.direct { font-weight: 800; font-size: 20px; margin: 0 0 32px; } .direct a { color: var(--coral-ink); }</style>

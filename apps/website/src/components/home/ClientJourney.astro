@@ -1,0 +1,58 @@
+---
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const j = t(lang).home.journey;
+---
+<section id="journey" class="band band--deep on-dark journey" aria-labelledby="journey-h">
+  <div class="wrap grid">
+    <div class="side">
+      <p class="kicker">{j.kicker}</p>
+      <h2 id="journey-h" class="display h2">{j.title}</h2>
+      <div class="meter" aria-hidden="true"><span class="meter__fill"></span></div>
+    </div>
+    <ol class="steps">
+      {j.steps.map((s, i) => (
+        <li class="step" data-step={i}>
+          <span class="step__dot" aria-hidden="true"></span>
+          <h3 class="display">{s.title}</h3>
+          <p>{s.text}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+<script>
+  const sec = document.querySelector<HTMLElement>('#journey');
+  if (sec) {
+    const steps = [...sec.querySelectorAll<HTMLElement>('.step')];
+    const fill = sec.querySelector<HTMLElement>('.meter__fill')!;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const update = () => {
+      const mid = window.innerHeight * 0.6;
+      let active = -1;
+      steps.forEach((s, i) => { if (s.getBoundingClientRect().top < mid) active = i; });
+      steps.forEach((s, i) => s.classList.toggle('is-on', reduce || i <= active));
+      fill.style.transform = `scaleY(${reduce ? 1 : (active + 1) / steps.length})`;
+    };
+    update();
+    let raf = 0;
+    window.addEventListener('scroll', () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  }
+</script>
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(32px, 6vw, 96px); }
+  .side { position: sticky; top: 120px; align-self: start; }
+  .side h2 { margin-top: 14px; max-width: 12ch; }
+  .meter { margin-top: 40px; width: 6px; height: 160px; border-radius: 6px; background: #ffffff1f; overflow: hidden; }
+  .meter__fill { display: block; width: 100%; height: 100%; background: var(--coral); transform-origin: top; transform: scaleY(0); transition: transform .4s ease; }
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(40px, 10vh, 120px); padding-block: 10vh; }
+  .step { position: relative; padding-left: 48px; opacity: .35; transition: opacity .5s ease; }
+  .step.is-on { opacity: 1; }
+  .step__dot { position: absolute; left: 0; top: 8px; width: 22px; height: 22px; border-radius: 50%; border: 3px solid #ffffff66; }
+  .step.is-on .step__dot { border-color: var(--coral); background: var(--coral); box-shadow: 0 0 0 8px #d94c3d33; }
+  .step h3 { font-size: clamp(32px, 4vw, 56px); }
+  .step p { margin-top: 10px; font-size: 19px; color: #d6e2ee; max-width: 36ch; }
+  html:not(.motion) .step { opacity: 1; }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .side { position: static; } .meter { display: none; } .steps { padding-block: 0; } }
+</style>

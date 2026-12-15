@@ -1,0 +1,80 @@
+---
+import Icon from '../ui/Icon.astro';
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const s = d.home.services;
+const icons = ['home', 'heart', 'clock', 'wallet'];
+const pad = (n: number) => String(n).padStart(2, '0');
+---
+<section id="trades" class="band" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">{s.kicker}</p><h2 id="svc-h" class="display h2">{s.title}</h2></div>
+      <div class="ctrl">
+        <p class="count" aria-live="polite"><span class="count__i">01</span> / {pad(s.items.length)} <span class="count__t">{s.items[0]!.title}</span></p>
+        <button type="button" class="nav-btn" data-dir="-1" aria-label={d.cta.prev}><Icon name="arrow" size={22} /></button>
+        <button type="button" class="nav-btn" data-dir="1" aria-label={d.cta.next}><Icon name="arrow" size={22} /></button>
+      </div>
+    </div>
+  </div>
+  <ul class="track" aria-labelledby="svc-h">
+    {s.items.map((it, i) => (
+      <li class="slide" data-title={it.title} aria-label={`${pad(i + 1)} / ${pad(s.items.length)}: ${it.title}`}>
+        <span class="ico"><Icon name={icons[i]!} size={34} /></span>
+        <h3 class="display">{it.title}</h3>
+        <p>{it.text}</p>
+        <ul>{it.points.map((p) => <li>{p}</li>)}</ul>
+      </li>
+    ))}
+  </ul>
+</section>
+<script>
+  const sec = document.querySelector<HTMLElement>('#trades');
+  if (sec) {
+    const track = sec.querySelector<HTMLElement>('.track')!;
+    const slides = [...track.querySelectorAll<HTMLElement>('.slide')];
+    const ci = sec.querySelector('.count__i')!;
+    const ct = sec.querySelector('.count__t')!;
+    const current = () => {
+      const x = track.scrollLeft + track.clientWidth * 0.2;
+      let idx = 0;
+      slides.forEach((s, i) => { if (s.offsetLeft - track.offsetLeft <= x) idx = i; });
+      return idx;
+    };
+    const sync = () => { const i = current(); ci.textContent = String(i + 1).padStart(2, '0'); ct.textContent = slides[i]!.dataset.title ?? ''; };
+    sec.querySelectorAll<HTMLButtonElement>('.nav-btn').forEach((b) => b.addEventListener('click', () => {
+      const i = Math.min(slides.length - 1, Math.max(0, current() + Number(b.dataset.dir)));
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      track.scrollTo({ left: slides[i]!.offsetLeft - track.offsetLeft, behavior: reduce ? 'auto' : 'smooth' });
+    }));
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  }
+</script>
+<style>
+  .head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; margin-bottom: 36px; }
+  .head h2 { margin-top: 12px; }
+  .ctrl { display: flex; align-items: center; gap: 10px; }
+  .count { font-weight: 800; margin-right: 10px; }
+  .count__i { font-family: var(--display); font-size: 28px; color: var(--coral-ink); }
+  .count__t { text-transform: uppercase; letter-spacing: .1em; font-size: 13px; margin-left: 6px; }
+  .nav-btn { width: 48px; height: 48px; border-radius: 50%; border: 1.5px solid var(--ink); background: transparent; color: var(--ink); display: grid; place-items: center; cursor: pointer; }
+  .nav-btn:hover { background: var(--ink); color: #fff; }
+  .nav-btn[data-dir='-1'] :global(svg) { transform: scaleX(-1); }
+  .track {
+    list-style: none; margin: 0; padding: 4px max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad))) 12px;
+    display: grid; grid-auto-flow: column; grid-auto-columns: min(78vw, 460px); gap: 20px;
+    overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
+    scrollbar-width: thin;
+  }
+  .slide { scroll-snap-align: start; background: var(--deep); color: #fff; border-radius: 20px; padding: 32px; min-height: 360px; display: flex; flex-direction: column; }
+  .slide:nth-child(2) { background: #1f4b74; }
+  .slide:nth-child(3) { background: var(--deep-2); }
+  .slide:nth-child(4) { background: #2a557f; }
+  .ico { color: var(--warm); margin-bottom: auto; }
+  .slide h3 { font-size: 40px; margin-top: 60px; }
+  .slide p { margin-top: 10px; color: #d6e2ee; }
+  .slide ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .slide ul li { padding: 6px 12px; border-radius: var(--pill); border: 1px solid var(--hairline); font-size: 14px; font-weight: 600; }
+</style>

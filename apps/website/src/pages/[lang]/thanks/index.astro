@@ -1,0 +1,29 @@
+---
+export const prerender = false;
+import Base from '../../../layouts/Base.astro';
+import PageHero from '../../../components/PageHero.astro';
+import PillLink from '../../../components/ui/PillLink.astro';
+import { isLang, href } from '../../../i18n/ui';
+import { formsUi } from '../../../i18n/forms';
+
+const lang = Astro.params.lang;
+if (!isLang(lang)) return new Response(null, { status: 404 });
+const f = formsUi[lang].thanks;
+const kind = Astro.url.searchParams.get('kind');
+const raw = Astro.url.searchParams.get('ref') ?? '';
+const ref = /^[RCJ]-\d{4}-\d{4,}$/.test(raw) ? raw : null;
+const msg = kind === 'referral' ? f.referral : kind === 'job' ? f.job : f.contact;
+---
+<Base lang={lang} title={f.title} noindex>
+  <PageHero kicker="✓" h1={f.title} lead={msg}>
+    {ref && <div class="ref"><p class="ref__k">{f.ref}</p><p class="ref__v">{ref}</p><p class="ref__n">{f.keep}</p></div>}
+    <div class="back"><PillLink href={href(lang, '/')}>{f.home}</PillLink></div>
+  </PageHero>
+</Base>
+<style>
+  .ref { margin-top: 28px; display: inline-block; padding: 20px 24px; border-radius: var(--radius); background: #ffffff14; border: 1px solid var(--hairline); }
+  .ref__k { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--warm); font-weight: 800; }
+  .ref__v { font-family: var(--display); font-size: 40px; font-weight: 800; letter-spacing: .02em; }
+  .ref__n { color: #d6e2ee; max-width: 46ch; }
+  .back { margin-top: 28px; }
+</style>
