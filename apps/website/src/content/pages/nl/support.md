@@ -35,4 +35,4 @@ The coach writes a short report every morning, afternoon and evening, so everyon
 
 ## How support is paid for
 
-At the start, support is mainly paid from a **personal budget (PGB)**. Working under contracts with municipalities is part of our plans for later. See [the personal budget route](/nl/families/) for the steps.
+At the start, support is mainly paid from a **personal budget (PGB)**. Working under contracts with municipalities is part of our plans for later. See [the personal budget route](../families/) for the steps.

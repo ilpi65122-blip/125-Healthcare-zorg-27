@@ -26,4 +26,4 @@ cta: { label: Bel mij terug, href: /contact/ }
 
 ## Your data
 
-We ask for as little information as possible. Our website forms never ask for medical details. We discuss personal matters with you in person or by phone. Read our [privacy statement](/nl/privacy/).
+We ask for as little information as possible. Our website forms never ask for medical details. We discuss personal matters with you in person or by phone. Read our [privacy statement](../privacy/).

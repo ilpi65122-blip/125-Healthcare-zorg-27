@@ -24,4 +24,4 @@ cta: { label: Request a call back, href: /contact/ }
 
 ## Your data
 
-We ask for as little information as possible. Our website forms never ask for medical details. We discuss personal matters with you in person or by phone. Read our [privacy statement](/en/privacy/).
+We ask for as little information as possible. Our website forms never ask for medical details. We discuss personal matters with you in person or by phone. Read our [privacy statement](../privacy/).

@@ -11,6 +11,7 @@ const en = {
     tooLong: 'This text is too long.',
     choice: 'Choose one of the options.',
   } as Record<string, string>,
+  preview: 'This is a preview of the website. The forms are not connected yet, so nothing is sent. To reach us now, email',
   failed: 'Something went wrong on our side. Your message was not sent. Please try again later or email us.',
   spam: 'Your message could not be sent. Please wait a moment and try again.',
   noHealth: 'Please do not include medical or personal details about the client. We will discuss these by phone.',
@@ -66,6 +67,7 @@ const nl: FormDict = {
   errorsTitle: 'Controleer de volgende velden:',
   errors: { required: 'Dit veld is verplicht.', email: 'Vul een geldig e-mailadres in.', phone: 'Vul een geldig telefoonnummer in.', tooLong: 'Deze tekst is te lang.', choice: 'Kies een van de opties.' },
   choose: 'Kies…',
+  preview: 'Dit is een voorbeeldversie van de website. De formulieren zijn nog niet gekoppeld, er wordt niets verstuurd. Mail ons op',
   other: 'Anders / staat er niet bij',
   referral: {
     ...en.referral,

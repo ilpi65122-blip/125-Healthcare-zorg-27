@@ -16,6 +16,14 @@ npm run check:legal  # deploy gate: fails while TODO(legal) remains
 
 Copy `.env.example` to `.env`. `CRM_ADAPTER=dev-file` writes submissions to `./.data/*.jsonl` (gitignored, local only).
 
+## GitHub Pages preview
+
+`.github/workflows/pages.yml` publishes a fully static preview to
+https://ilpi65122-blip.github.io/125-Healthcare-zorg-27/ on every push to `main` (or by hand from the Actions tab).
+One-time setup: repo Settings > Pages > Source: **GitHub Actions**.
+
+GitHub Pages cannot run server code, so in the preview the three forms are shown but switched off, with a notice and the contact email. Build it locally with `npm run build:pages`.
+
 ## Where things live
 
 | What | Where |

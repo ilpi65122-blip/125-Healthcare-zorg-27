@@ -9,7 +9,8 @@
     "preview": "astro preview",
     "check": "astro check",
     "check:legal": "node scripts/check-legal-todos.mjs",
-    "start": "node ./dist/server/entry.mjs"
+    "start": "node ./dist/server/entry.mjs",
+    "build:pages": "PAGES=true PUBLIC_STATIC_PREVIEW=true astro build"
   },
   "dependencies": {
     "@astrojs/node": "^11.2.1",

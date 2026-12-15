@@ -1,5 +1,7 @@
 ---
 export const prerender = false;
+// Used only by the static GitHub Pages preview, where every route is prerendered.
+export const getStaticPaths = () => [{ params: { lang: 'en' } }, { params: { lang: 'nl' } }];
 import Base from '../../../layouts/Base.astro';
 import PageHero from '../../../components/PageHero.astro';
 import PillLink from '../../../components/ui/PillLink.astro';

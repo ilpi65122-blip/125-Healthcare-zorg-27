@@ -1,5 +1,7 @@
 ---
 export const prerender = false;
+// Used only by the static GitHub Pages preview, where every route is prerendered.
+export const getStaticPaths = () => [{ params: { lang: 'en' } }, { params: { lang: 'nl' } }];
 import { getEntry, render } from 'astro:content';
 import Page from '../../../layouts/Page.astro';
 import FormShell from '../../../components/forms/FormShell.astro';

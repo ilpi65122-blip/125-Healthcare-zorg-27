@@ -211,11 +211,21 @@ const nl: Dict = {
 export const ui: Record<Lang, Dict> = { en, nl };
 export const t = (lang: Lang): Dict => ui[lang];
 
-/** Build a locale-prefixed path: href('nl', '/support/') -> '/nl/support/'. */
-export const href = (lang: Lang, path = '/'): string => `/${lang}${path.startsWith('/') ? path : `/${path}`}`;
+/** Site base path without trailing slash: '' on a normal host, '/<repo>' on GitHub Pages. */
+export const BASE = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+/** Prefix a root-relative path with the base path: withBase('/favicon.svg'). */
+export const withBase = (path: string): string => `${BASE}${path.startsWith('/') ? path : `/${path}`}`;
+
+/** Build a locale-prefixed path: href('nl', '/support/') -> '/nl/support/' (plus base path). */
+export const href = (lang: Lang, path = '/'): string => withBase(`/${lang}${path.startsWith('/') ? path : `/${path}`}`);
 
 /** Swap the locale prefix of the current path, keeping the page. */
 export const switchLang = (pathname: string, to: Lang): string => {
-  const rest = pathname.replace(/^\/(en|nl)(?=\/|$)/, '');
+  const noBase = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
+  const rest = noBase.replace(/^\/(en|nl)(?=\/|$)/, '');
   return href(to, rest || '/');
 };
+
+/** True in the static GitHub Pages preview, where forms cannot be sent. */
+export const isStaticPreview = import.meta.env.PUBLIC_STATIC_PREVIEW === 'true';

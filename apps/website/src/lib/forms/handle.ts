@@ -1,7 +1,15 @@
-import type { AstroGlobal } from 'astro';
 import { isLikelySpam } from './spam';
 import { notifyNewRequest } from '../crm/notify';
 import type { Errors, Values } from './validate';
+import { href, isLang } from '../../i18n/ui';
+
+/** The parts of Astro's page context the form flow uses. */
+type PageCtx = {
+  params: Record<string, string | undefined>;
+  request: Request;
+  response: { status?: number };
+  redirect: (path: string, status?: 301 | 302 | 303 | 307 | 308) => Response;
+};
 
 export type FormState = { errors: Errors; values: Values; formError?: string };
 
@@ -10,7 +18,7 @@ export type FormState = { errors: Errors; values: Values; formError?: string };
  * to the confirmation page. Returns the state to re-render the form, or a redirect Response.
  */
 export async function handleForm<T>(
-  Astro: AstroGlobal,
+  Astro: PageCtx,
   kind: 'referral' | 'contact' | 'job',
   validate: (f: FormData, lang: string) => { ok: true; data: T; values: Values } | { ok: false; errors: Errors; values: Values },
   save: (data: T) => Promise<{ ref: string }>,
@@ -26,7 +34,7 @@ export async function handleForm<T>(
   try {
     const { ref } = await save(res.data);
     await notifyNewRequest(kind, ref);
-    return Astro.redirect(`/${lang}/thanks/?kind=${kind}&ref=${encodeURIComponent(ref)}`, 303);
+    return Astro.redirect(`${href(isLang(lang) ? lang : 'en', '/thanks/')}?kind=${kind}&ref=${encodeURIComponent(ref)}`, 303);
   } catch (e) {
     console.error(`[forms] ${kind} could not be saved:`, e instanceof Error ? e.message : e);
     Astro.response.status = 500;
