@@ -16,6 +16,6 @@ const { entry } = Astro.props;
 const lang = Astro.params.lang as Lang;
 const { Content } = await render(entry);
 const slug = Astro.params.slug as string;
-const images: Record<string, string> = { support: 'breakfast', referrers: 'plan-hands', families: 'parent-window', about: 'canal-walk' };
+const images: Record<string, string> = { support: 'home-evening', referrers: 'desk-plan', families: 'sit-family', about: 'town-aerial' };
 ---
 <Page lang={lang} data={entry.data} noindex={entry.data.legal} image={images[slug]}><Content /></Page>

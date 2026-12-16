@@ -8,6 +8,7 @@ const fine = window.matchMedia('(pointer: fine)').matches;
 
 // Scroll progress bar
 const bar = document.querySelector<HTMLElement>('.progress');
+const sun = document.querySelector<HTMLElement>('.progress-sun');
 // Parallax elements: data-speed="0.2" moves at 20% of scroll relative to the viewport centre
 const par = [...document.querySelectorAll<HTMLElement>('[data-speed]')];
 // Zoom-on-scroll images: scale from 1.15 to 1 as the section passes
@@ -17,7 +18,9 @@ let ticking = false;
 function frame() {
   ticking = false;
   const h = document.documentElement;
-  if (bar) bar.style.transform = `scaleX(${h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)})`;
+  const k = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  if (bar) bar.style.transform = `scaleX(${k})`;
+  if (sun) { sun.style.left = `${k * 100}%`; sun.style.opacity = k > 0.005 ? '1' : '0'; sun.classList.toggle('is-moon', k > 0.8); }
   if (reduce) return;
   const vh = window.innerHeight;
   for (const el of par) {

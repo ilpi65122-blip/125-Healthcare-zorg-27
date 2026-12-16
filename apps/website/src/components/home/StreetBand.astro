@@ -1,0 +1,33 @@
+---
+/** Cinematic breathing band: the neighbourhood at dusk, with a line that rises in. */
+import Photo from '../ui/Photo.astro';
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const s = d.home.street;
+---
+<section class="street" aria-label={`${s.a} ${s.b}`}>
+  <div class="frame" data-glow>
+    <div class="img" aria-hidden="true" data-zoom><Photo name="hero-street" class="ph" sizes="100vw"><div class="ph"></div></Photo></div>
+    <div class="veil" aria-hidden="true"></div>
+    <div class="in">
+      <p class="display line" aria-hidden="true"><span data-split>{s.a}</span> <em data-split>{s.b}</em></p>
+      <ul class="chips">{s.chips.map((c, i) => <li class="reveal" style={`transition-delay:${300 + i * 120}ms`}>{c}</li>)}</ul>
+    </div>
+    <span class="illu-label">{d.illustration}</span>
+  </div>
+</section>
+<style>
+  .street { padding: 0 clamp(8px, 1.5vw, 20px); background: var(--paper); }
+  .frame { position: relative; overflow: hidden; border-radius: 48px; min-height: clamp(380px, 62vh, 640px); display: flex; align-items: flex-end; background: var(--deep-2); color: #fff; }
+  .img { position: absolute; inset: 0; }
+  .veil { position: absolute; inset: 0; background: linear-gradient(0deg, #0b1d2bdd 0%, #0b1d2b66 40%, transparent 70%); }
+  .in { position: relative; z-index: 2; padding: clamp(28px, 5vw, 72px); display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; width: 100%; }
+  .line { font-size: clamp(34px, 5vw, 76px); line-height: 1.02; max-width: 16ch; }
+  .line span, .line em { display: block; }
+  .line em { color: var(--warm); }
+  .chips { list-style: none; margin: 0; padding: 0; display: flex; gap: 8px; flex-wrap: wrap; }
+  .chips li { padding: 10px 16px; border-radius: var(--pill); background: #ffffff1f; border: 1px solid #ffffff33; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); font-weight: 600; }
+  @media (max-width: 700px) { .frame { border-radius: 32px; } }
+</style>

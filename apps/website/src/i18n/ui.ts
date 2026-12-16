@@ -51,6 +51,8 @@ const en = {
     status: 'Pre-launch. We are preparing to start our services.',
   },
   nlNotice: '',
+  help: { open: 'Need help?', close: 'Close', refer: 'Refer a client', call: 'Request a call back', faq: 'Read common questions' },
+  textSize: { bigger: 'Larger text', normal: 'Normal text' },
   home: {
     title: 'Support at home',
     hero: {
@@ -72,6 +74,25 @@ const en = {
       ],
       coach: { title: 'Same coach', text: 'One familiar face, every visit.' },
       plan: { title: 'Plan in plain words', goals: ['Pay bills on time', 'A steady bedtime', 'Weekly groceries'] },
+    },
+    pgb: {
+      kicker: 'For families with a personal budget',
+      title: 'How the personal budget works.',
+      sub: 'Four steps from decision to support. Tap a step.',
+      steps: [
+        { title: 'A decision from your municipality', text: 'You have an indication (decision) from your municipality for support.' },
+        { title: 'You choose us', text: 'You choose us as your provider. We talk first, so you know who will come.' },
+        { title: 'A care agreement, signed by both', text: 'We sign a care agreement together. It must be signed by you (or your parent or guardian) and by us.' },
+        { title: 'The SVB pays from your budget', text: 'The SVB pays us from your budget after we declare the hours.' },
+      ],
+      source: 'Source for step 3: SVB assessment framework (NBA)',
+      sourceHref: 'https://nba.nl/siteassets/wet--en-regelgeving/controleprotocollen/andere-organisaties/svb/20230124-toetsingskader-getrouwheid-zvw-2022-versie-1.0.pdf',
+      more: 'Read the full route',
+    },
+    street: {
+      a: 'Support where life happens:',
+      b: 'at home, in your own street.',
+      chips: ['Young people', 'Parents', 'Adults'],
     },
     trust: [
       { icon: 'person', text: 'One fixed coach' },
@@ -304,6 +325,8 @@ const nl: Dict = {
     imprint: 'Colofon',
     portal: 'Inloggen portaal',
   },
+  help: { open: 'Hulp nodig?', close: 'Sluiten', refer: 'Cliënt aanmelden', call: 'Bel mij terug', faq: 'Veelgestelde vragen' },
+  textSize: { bigger: 'Grotere tekst', normal: 'Normale tekst' },
   nlNotice: 'De Nederlandse vertaling volgt. Tot die tijd staat een deel van de tekst in het Engels.',
   // TODO(nl-translation): all home copy. Care wording is translated by a native speaker, never machine-translated.
   home: en.home,

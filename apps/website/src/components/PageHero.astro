@@ -25,16 +25,16 @@ const { kicker, h1, lead, image = 'coach-bike', lang = 'en' } = Astro.props;
   </div>
 </section>
 <style>
-  .phero { position: relative; overflow: hidden; padding: clamp(130px, 15vw, 180px) 0 clamp(48px, 6vw, 90px); background: radial-gradient(70% 70% at 85% 20%, #e6f0e6, transparent 60%), radial-gradient(60% 60% at 0% 100%, #f6eadb, transparent 60%), var(--paper); }
+  .phero { position: relative; overflow: hidden; padding: clamp(116px, 12vw, 150px) 0 clamp(36px, 4vw, 64px); background: radial-gradient(70% 70% at 85% 20%, #e6f0e6, transparent 60%), radial-gradient(60% 60% at 0% 100%, #f6eadb, transparent 60%), var(--paper); }
   .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; pointer-events: none; }
   .b1 { width: 30vw; height: 30vw; left: -8vw; top: 20%; background: #cfe3d4; }
   .b2 { width: 22vw; height: 22vw; right: 30%; top: -6vw; background: #e5def5; }
   :global(html.motion) .b1 { animation: drift 18s ease-in-out infinite alternate; }
   @keyframes drift { to { transform: translate(5vw, -3vw) scale(1.1); } }
-  .grid { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+  .grid { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
   h1 { font-size: clamp(40px, 5vw, 76px); max-width: 16ch; margin: 18px 0 20px; }
   .lead { max-width: 52ch; }
-  .vis { position: relative; aspect-ratio: 1; max-width: 440px; width: 100%; justify-self: end; }
+  .vis { position: relative; aspect-ratio: 1; max-width: 480px; width: 100%; justify-self: end; }
   .arc { position: absolute; inset: 0; width: 100%; fill: none; stroke: var(--sage-ink); stroke-opacity: .3; stroke-width: 1.5; stroke-dasharray: 2 8; stroke-linecap: round; }
   .sun { position: absolute; left: 20%; top: 18%; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff4d6, #f7b871 60%, #ee9450); box-shadow: 0 0 40px 10px #f7c89b80; z-index: 2; }
   :global(html.motion) .sun { animation: climb 2.4s cubic-bezier(.2,.8,.2,1) both .3s; }

@@ -27,7 +27,7 @@ const labels = { referrerName: r.referrerName, referrerOrganisation: r.referrerO
 const muniOptions = [...regions.map((x) => ({ value: x.name, label: x.name }))];
 const common = { requiredLabel: f.required, optionalLabel: f.optional, choose: f.choose };
 ---
-<Page lang={lang} data={entry.data} noindex image="plan-hands">
+<Page lang={lang} data={entry.data} noindex image="morning-street">
   <Content />
   <FormShell lang={lang} errors={errors} labels={labels} formError={formError} submit={formsUi[lang] && (lang === 'nl' ? 'Aanmelding versturen' : 'Submit referral request')} consentValue={values.consent}>
     <div class="group">

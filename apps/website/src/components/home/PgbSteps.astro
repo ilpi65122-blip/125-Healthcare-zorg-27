@@ -1,0 +1,101 @@
+---
+/** Personal budget route as a tappable stepper. Steps from families.md (to verify with Oscan before launch). */
+import Photo from '../ui/Photo.astro';
+import Icon from '../ui/Icon.astro';
+import { t, href, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const p = d.home.pgb;
+const icons = ['home', 'person', 'doc', 'wallet'];
+---
+<section id="pgb" class="band pgb" aria-labelledby="pgb-h">
+  <div class="wrap grid">
+    <div class="pic wipe" aria-hidden="true">
+      <div class="pic__in" data-speed="0.06"><Photo name="home-evening" class="ph" sizes="(max-width: 960px) 90vw, 40vw"><div class="ph"></div></Photo></div>
+      <div class="badge"><span class="badge__n">1</span><span class="badge__of">/4</span></div>
+      <span class="illu-label">{d.illustration}</span>
+    </div>
+    <div>
+      <p class="kicker">{p.kicker}</p>
+      <h2 id="pgb-h" class="display h2" data-split>{p.title}</h2>
+      <p class="lead">{p.sub}</p>
+      <div class="track" role="tablist" aria-label={p.title}>
+        <i class="track__fill" aria-hidden="true"></i>
+        {p.steps.map((s, i) => (
+          <button type="button" role="tab" class="dot" id={`pgb-t${i}`} aria-controls={`pgb-p${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-i={i}>
+            <span class="dot__ico"><Icon name={icons[i]!} size={22} /></span><span class="dot__l">{s.title}</span>
+          </button>
+        ))}
+      </div>
+      {p.steps.map((s, i) => (
+        <div class="panel" role="tabpanel" id={`pgb-p${i}`} aria-labelledby={`pgb-t${i}`} hidden={i !== 0}>
+          <span class="panel__n">{i + 1}</span>
+          <div><h3 class="display">{s.title}</h3><p>{s.text}</p>{i === 2 && <a class="src" href={p.sourceHref} rel="noopener" target="_blank">{p.source}</a>}</div>
+        </div>
+      ))}
+      <a class="pill pill--ghost more" href={href(lang, '/families/')}>{p.more}</a>
+    </div>
+  </div>
+</section>
+<script>
+  const sec = document.querySelector<HTMLElement>('#pgb');
+  if (sec) {
+    const tabs = [...sec.querySelectorAll<HTMLButtonElement>('[role=tab]')];
+    const badge = sec.querySelector('.badge__n')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let cur = 0; let touched = false; let timer = 0;
+    const select = (n: number, focus = false) => {
+      cur = (n + tabs.length) % tabs.length;
+      tabs.forEach((t, i) => {
+        const on = i === cur;
+        t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1;
+        t.classList.toggle('done', i < cur);
+        document.getElementById(t.getAttribute('aria-controls')!)!.hidden = !on;
+      });
+      sec.style.setProperty('--p', String(cur / (tabs.length - 1)));
+      badge.textContent = String(cur + 1);
+      if (focus) tabs[cur]!.focus();
+    };
+    const stop = () => { touched = true; clearInterval(timer); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => { stop(); select(i); });
+      t.addEventListener('keydown', (e) => {
+        const k: Record<string, number> = { ArrowRight: cur + 1, ArrowLeft: cur - 1, Home: 0, End: tabs.length - 1 };
+        if (e.key in k) { e.preventDefault(); stop(); select(k[e.key]!, true); }
+      });
+    });
+    new IntersectionObserver(([e]) => { clearInterval(timer); if (e?.isIntersecting && !touched && !reduce) timer = window.setInterval(() => select(cur + 1), 4200); }, { threshold: 0.5 }).observe(sec);
+    sec.addEventListener('focusin', stop);
+  }
+</script>
+<style>
+  .pgb { background: var(--paper); --p: 0; }
+  .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .pic { position: relative; aspect-ratio: 4 / 4.4; border-radius: 36px 36px 160px 36px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .pic .illu-label { right: auto; left: 16px; }
+  .pic__in { position: absolute; inset: -8% 0; }
+  .badge { position: absolute; left: 20px; top: 20px; z-index: 3; display: flex; align-items: baseline; padding: 10px 18px; border-radius: 22px; background: #fbf8f3f0; color: var(--deep); font-family: var(--display); box-shadow: var(--shadow); }
+  .badge__n { font-size: 44px; line-height: 1; }
+  .badge__of { font-size: 18px; opacity: .5; }
+  h2 { margin: 16px 0 12px; }
+  .track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 30px 0 18px; }
+  .track::before, .track__fill { content: ''; position: absolute; left: 12.5%; right: 12.5%; top: 26px; height: 3px; border-radius: 3px; background: var(--line); }
+  .track__fill { background: var(--sage-ink); right: auto; width: calc(75% * var(--p)); transition: width .6s cubic-bezier(.2,.8,.2,1); }
+  .dot { position: relative; display: grid; justify-items: center; gap: 10px; border: 0; background: none; color: var(--soft); cursor: pointer; padding: 0 4px 6px; font: 600 14px/1.25 var(--font); text-align: center; border-radius: 14px; }
+  .dot__ico { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #fff; border: 2px solid var(--line); color: var(--soft); transition: all .4s cubic-bezier(.2,.8,.2,1); position: relative; z-index: 1; }
+  .dot.done .dot__ico { border-color: var(--sage-ink); color: var(--sage-ink); }
+  .dot[aria-selected='true'] { color: var(--ink); }
+  .dot[aria-selected='true'] .dot__ico { background: var(--deep); border-color: var(--deep); color: var(--warm); transform: scale(1.12); box-shadow: 0 0 0 8px #2f6b551f; }
+  .panel { display: grid; grid-template-columns: 56px 1fr; gap: 18px; padding: 24px; border-radius: 28px; background: var(--card); min-height: 150px; }
+  .panel[hidden] { display: none; }
+  :global(html.motion) .panel:not([hidden]) { animation: pin .5s cubic-bezier(.2,.8,.2,1); }
+  @keyframes pin { from { opacity: 0; transform: translateY(10px); } }
+  .panel__n { font: 400 56px/1 var(--display); color: var(--sage); }
+  .panel h3 { font-size: 26px; margin-bottom: 6px; }
+  .panel p { color: var(--soft); }
+  .src { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--sage-ink); font-weight: 600; }
+  .more { margin-top: 22px; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .pic { aspect-ratio: 16 / 10; border-radius: 28px; } }
+  @media (max-width: 560px) { .dot__l { font-size: 12px; } .dot__ico { width: 44px; height: 44px; } .track::before, .track__fill { top: 21px; } }
+</style>

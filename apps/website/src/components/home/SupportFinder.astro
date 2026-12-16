@@ -6,6 +6,7 @@
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import Icon from '../ui/Icon.astro';
+import Photo from '../ui/Photo.astro';
 import { t, href, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -35,6 +36,7 @@ const data = {
       <h2 id="finder-h" class="display h2">{f.title} <em>{f.titleEm}</em></h2>
       <p class="privacy"><Icon name="lock" size={18} />{f.privacy}</p>
       <ol class="dots" aria-hidden="true">{[0, 1, 2, 3].map((i) => <li data-i={i} class={i === 0 ? 'on' : ''}></li>)}</ol>
+      <div class="side-pic wipe" aria-hidden="true"><Photo name="morning-street" class="ph" sizes="(max-width: 960px) 90vw, 36vw"><div class="ph"></div></Photo><span class="illu-label">{d.illustration}</span></div>
     </div>
 
     <div class="stage" aria-live="polite">
@@ -127,6 +129,7 @@ const data = {
   .dots li { width: 30px; height: 6px; border-radius: 6px; background: var(--line); transition: background .4s, width .4s; }
   .dots li.on { background: var(--sage-ink); width: 46px; }
 
+  .side-pic { position: relative; margin-top: 30px; aspect-ratio: 16 / 10; border-radius: 28px 120px 28px 28px; overflow: hidden; box-shadow: var(--shadow-lg); }
   .stage { position: relative; min-height: 460px; padding: clamp(22px, 3vw, 40px); border-radius: 36px; background: linear-gradient(160deg, #fff, var(--card)); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
   .step { border: 0; margin: 0; padding: 0; min-width: 0; }
   :global(html.motion) .step.enter { animation: stepin .55s cubic-bezier(.2,.8,.2,1); }
@@ -159,11 +162,13 @@ const data = {
   @media (max-width: 960px) {
     .grid { grid-template-columns: 1fr; }
     .intro { position: static; }
+    .side-pic { display: none; }
   }
   @media (max-width: 620px) {
     .opts--1, .opts--2 { grid-template-columns: 1fr; }
     .result { grid-template-columns: 1fr; }
     .res__img { aspect-ratio: 4 / 3; border-radius: 28px; }
-    .stage { min-height: 0; border-radius: 28px; }
+    .side-pic { position: relative; margin-top: 30px; aspect-ratio: 16 / 10; border-radius: 28px 120px 28px 28px; overflow: hidden; box-shadow: var(--shadow-lg); }
+  .stage { min-height: 0; border-radius: 28px; }
   }
 </style>
