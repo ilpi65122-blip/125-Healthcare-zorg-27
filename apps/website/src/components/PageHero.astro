@@ -15,7 +15,7 @@ const { kicker, h1, lead, image = 'coach-bike', lang = 'en' } = Astro.props;
       <slot />
     </div>
     <div class="vis" aria-hidden="true">
-      <svg class="arc" viewBox="0 0 400 400"><path d="M30 230 A170 170 0 0 1 370 230" /></svg>
+      <svg class="arc" viewBox="0 0 400 400"><path d="M36 236 A164 164 0 0 1 364 236" /></svg>
       <i class="sun"></i>
       <div class="arch">
         <div class="arch__in" data-speed="0.08"><Photo name={image} class="ph" sizes="(max-width: 900px) 80vw, 36vw" eager><div class="ph fb"></div></Photo></div>
@@ -40,7 +40,7 @@ const { kicker, h1, lead, image = 'coach-bike', lang = 'en' } = Astro.props;
   :global(html.motion) .sun { animation: climb 2.4s cubic-bezier(.2,.8,.2,1) both .3s; }
   @keyframes climb { from { left: 4%; top: 52%; opacity: 0; } }
   .arch { position: absolute; left: 16%; right: 16%; top: 14%; bottom: 0; border-radius: 999px 999px 32px 32px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--sky); }
-  .arch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 8px #fbf8f3e6; pointer-events: none; }
+  .arch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 6px #fbf8f3cc; pointer-events: none; }
   :global(html.motion) .arch { animation: archin 1.3s cubic-bezier(.2,.8,.2,1) both .1s; }
   @keyframes archin { from { clip-path: inset(100% 0 0 0 round 999px 999px 32px 32px); } to { clip-path: inset(0 round 999px 999px 32px 32px); } }
   .arch__in { position: absolute; inset: -8% 0; }
