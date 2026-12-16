@@ -33,6 +33,8 @@ const path = Astro.url.pathname;
     </script>
   </head>
   <body>
+    <div class="progress" aria-hidden="true"></div>
+    <div class="grain" aria-hidden="true"></div>
     <a class="skip" href="#main">{d.skip}</a>
     <Header lang={lang} />
     <main id="main" tabindex="-1">
@@ -40,16 +42,7 @@ const path = Astro.url.pathname;
       {d.nlNotice && <p class="nl-notice" lang="nl">{d.nlNotice}</p>}
     </main>
     <Footer lang={lang} />
-    <script>
-      // Reveal-on-scroll fallback (progressive enhancement; content is visible without JS).
-      const els = document.querySelectorAll('.reveal');
-      if ('IntersectionObserver' in window && document.documentElement.classList.contains('motion')) {
-        const io = new IntersectionObserver((entries) => {
-          for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
-        }, { rootMargin: '0px 0px -10% 0px' });
-        els.forEach((el) => io.observe(el));
-      } else els.forEach((el) => el.classList.add('is-in'));
-    </script>
+    <script>import '../scripts/fx';</script>
   </body>
 </html>
 <style>

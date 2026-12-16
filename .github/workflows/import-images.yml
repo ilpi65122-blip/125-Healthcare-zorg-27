@@ -1,0 +1,26 @@
+name: import-images
+# Fetches generated images listed in apps/website/assets-manifest.json, converts them to WebP
+# and commits them to the same branch (the image host is not reachable from the authoring
+# environment; approved by the repo owner on 2026-12-16).
+on:
+  push:
+    branches-ignore: [main]
+    paths: ['apps/website/assets-manifest.json']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: pip install pillow
+      - run: python apps/website/scripts/import-images.py
+      - name: Commit new images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898+github-actions[bot]@users.noreply.github.com"
+          git add apps/website/src/assets/gen
+          git diff --cached --quiet || (git commit -m "chore(website): import generated images" && git push)

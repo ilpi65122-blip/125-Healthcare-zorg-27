@@ -1,28 +1,38 @@
 ---
 import Icon from '../ui/Icon.astro';
+import Photo from '../ui/Photo.astro';
 import { hasClaim, type ClaimKey } from '../../data/claims';
 import { t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const q = t(lang).home.quality;
+const d = t(lang);
+const q = d.home.quality;
 // Each fact renders only when its flag in src/data/claims.ts is true (docs/07-compliance.md).
 const facts = q.facts.filter((f) => hasClaim(f.claim as ClaimKey));
 ---
 <section id="finish" class="quality on-dark" aria-labelledby="q-h">
-  <div class="wrap">
-    <h2 id="q-h" class="display reveal">{q.title}</h2>
+  <div class="bg" aria-hidden="true" data-zoom><Photo name="town-aerial" class="ph" sizes="100vw"><div class="ph"></div></Photo></div>
+  <div class="tint" aria-hidden="true"></div>
+  <div class="wrap in">
+    <h2 id="q-h" class="display" data-split>{q.title}</h2>
     {facts.length > 0 ? (
-      <ul class="facts">{facts.map((f) => <li><Icon name="check" />{f.title}</li>)}</ul>
+      <ul class="facts">{facts.map((f) => <li class="reveal"><Icon name="check" />{f.title}</li>)}</ul>
     ) : (
-      <p class="pending">{q.pending}</p>
+      <p class="pending reveal">{q.pending}</p>
     )}
   </div>
+  <span class="illu-label">{d.illustration}</span>
 </section>
 <style>
-  .quality { background: linear-gradient(120deg, var(--coral-ink), var(--coral) 70%, #d9573f); padding-block: clamp(80px, 12vw, 160px); overflow: hidden; }
-  h2 { font-size: clamp(56px, 10vw, 180px); line-height: .88; max-width: 12ch; }
+  .quality { position: relative; overflow: hidden; padding-block: clamp(110px, 14vw, 200px); background: var(--deep); }
+  .bg { position: absolute; inset: 0; }
+  .tint { position: absolute; inset: 0; background: linear-gradient(100deg, #0f2b47f2 0%, #163a5fd9 40%, #163a5f80 70%, #d94c3d73 100%); }
+  .tint::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--coral), var(--warm)); }
+  .in { position: relative; z-index: 2; }
+  h2 { font-size: clamp(60px, 11vw, 200px); line-height: .86; max-width: 11ch; text-shadow: 0 10px 40px #0a1f3580; }
+  h2 :global(.w:last-child) { color: var(--warm); }
   .facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
   .facts li { display: flex; gap: 12px; align-items: center; padding: 20px; border-radius: var(--radius); background: #ffffff1f; font-weight: 800; font-size: 18px; }
-  .pending { margin-top: 28px; max-width: 48ch; font-size: 21px; font-weight: 800; color: #fff; }
+  .pending { margin-top: 28px; max-width: 46ch; font-size: 21px; font-weight: 800; color: #fff; }
   @media (max-width: 900px) { .facts { grid-template-columns: 1fr; } }
 </style>

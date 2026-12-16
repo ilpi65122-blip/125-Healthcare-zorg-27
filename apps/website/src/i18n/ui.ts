@@ -57,7 +57,8 @@ const en = {
       h1: 'Support at home, from the first call to a stable week.',
       sub: 'Practical and personal support for young people, parents and adults in their own home, with a plan approved by a behavioural scientist.',
       marker: 'Step',
-      markerSteps: ['First call', 'Intake', 'Plan', 'Daily support', 'Own front door'],
+      markerSteps: ['First call', 'Intake', 'Plan', 'Daily support', 'Stable week'],
+      chips: ['One fixed coach', 'A plan in plain words', 'Morning · afternoon · evening reports'],
     },
     what: {
       kicker: 'What we do',

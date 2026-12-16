@@ -1,24 +1,26 @@
 ---
 import InteriorScene from '../illustrations/InteriorScene.astro';
+import Photo from '../ui/Photo.astro';
 import { t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 ---
-<section id="how" class="how on-dark" aria-labelledby="how-h">
-  <InteriorScene />
+<section id="how" class="how on-dark" aria-labelledby="how-h" data-glow>
+  <div class="img" data-zoom><Photo name="home-evening" class="ph" sizes="100vw"><InteriorScene /></Photo></div>
   <div class="veil" aria-hidden="true"></div>
-  <div class="in reveal">
-    <h2 id="how-h" class="display">{d.home.how.title}</h2>
-    <p>{d.home.how.line}</p>
+  <div class="in">
+    <h2 id="how-h" class="display" data-split>{d.home.how.title}</h2>
+    <p class="reveal">{d.home.how.line}</p>
   </div>
   <span class="illu-label">{d.illustration}</span>
 </section>
 <style>
-  .how { position: relative; min-height: 100vh; display: grid; place-items: center; overflow: hidden; text-align: center; background: var(--deep-2); }
-  .how :global(.scene) { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .veil { position: absolute; inset: 0; background: radial-gradient(ellipse 60% 45% at center, #0a1f35b3 0%, #0a1f3566 70%, #0a1f35aa 100%); }
+  .how { position: relative; min-height: 105vh; display: grid; place-items: center; overflow: hidden; text-align: center; background: var(--deep-2); }
+  .img { position: absolute; inset: 0; }
+  .img :global(.ph), .img :global(.scene) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .veil { position: absolute; inset: 0; z-index: 1; background: radial-gradient(ellipse 65% 50% at center, #0a1f35c4 0%, #0a1f3566 70%, #0a1f35b3 100%); }
   .in { position: relative; z-index: 2; padding: var(--pad); }
-  h2 { font-size: clamp(56px, 11vw, 200px); line-height: .88; text-shadow: 0 10px 50px #0a1f35aa; }
-  p { margin: 18px auto 0; max-width: 40ch; font-size: clamp(18px, 1.6vw, 22px); font-weight: 600; text-shadow: 0 2px 16px #0a1f35; }
+  h2 { font-size: clamp(60px, 12vw, 220px); line-height: .86; text-shadow: 0 10px 50px #0a1f35aa; }
+  p { margin: 22px auto 0; max-width: 40ch; font-size: clamp(18px, 1.7vw, 24px); font-weight: 600; text-shadow: 0 2px 16px #0a1f35; }
 </style>

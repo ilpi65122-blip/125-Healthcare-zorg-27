@@ -8,11 +8,12 @@ interface Props {
   lang: Lang;
   data: { title: string; description: string; kicker: string; h1: string; lead: string; cta?: { label: string; href: string } | undefined; legal?: boolean };
   noindex?: boolean;
+  image?: string;
 }
-const { lang, data, noindex } = Astro.props;
+const { lang, data, noindex, image } = Astro.props;
 ---
 <Base lang={lang} title={data.title} description={data.description} noindex={noindex}>
-  <PageHero kicker={data.kicker} h1={data.h1} lead={data.lead} />
+  <PageHero kicker={data.kicker} h1={data.h1} lead={data.lead} image={image} lang={lang} />
   <div class="band body">
     <div class="wrap cols">
       <div class:list={['prose', { legal: data.legal }]}><slot /></div>
@@ -22,7 +23,7 @@ const { lang, data, noindex } = Astro.props;
   {data.cta && (
     <section class="band band--sky ctaband">
       <div class="wrap row">
-        <p class="display">{data.title}</p>
+        <p class="display" data-split>{data.title}</p>
         <PillLink href={href(lang, data.cta.href)}>{data.cta.label}</PillLink>
       </div>
     </section>
