@@ -1,0 +1,28 @@
+---
+/** Big moving band of words between sections (decorative; same words are in the page text). */
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang; tone?: 'deep' | 'coral' }
+const { lang, tone = 'deep' } = Astro.props;
+const h = t(lang).home;
+const words = [...h.what.services, ...h.hero.chips.slice(0, 2)];
+---
+<div class:list={['mq', `mq--${tone}`]} aria-hidden="true">
+  <div class="mq__track">
+    {[0, 1].map(() => (
+      <div class="mq__group">{words.map((wd) => <span class="mq__w display">{wd}<i></i></span>)}</div>
+    ))}
+  </div>
+</div>
+<style>
+  .mq { overflow: hidden; padding-block: 26px; background: var(--deep-2); color: #fff; border-block: 1px solid #ffffff14; }
+  .mq--coral { background: var(--coral); }
+  .mq__track { display: flex; width: max-content; }
+  html:global(.motion) .mq__track { animation: mq 38s linear infinite; }
+  .mq:hover .mq__track { animation-play-state: paused; }
+  .mq__group { display: flex; }
+  .mq__w { display: inline-flex; align-items: center; gap: 36px; padding-right: 36px; font-size: clamp(34px, 5vw, 72px); font-variation-settings: 'wdth' 78; white-space: nowrap; }
+  .mq__w:nth-child(even) { color: transparent; -webkit-text-stroke: 1.5px #ffffffb3; }
+  .mq__w i { width: 14px; height: 14px; border-radius: 50%; background: var(--coral); }
+  .mq--coral .mq__w i { background: var(--warm); }
+  @keyframes mq { to { transform: translateX(-50%); } }
+</style>

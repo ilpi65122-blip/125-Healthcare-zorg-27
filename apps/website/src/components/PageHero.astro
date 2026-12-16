@@ -1,26 +1,34 @@
 ---
-interface Props { kicker: string; h1: string; lead: string }
-const { kicker, h1, lead } = Astro.props;
+import Photo from './ui/Photo.astro';
+import { t, type Lang } from '../i18n/ui';
+interface Props { kicker: string; h1: string; lead: string; image?: string; lang?: Lang }
+const { kicker, h1, lead, image = 'canal-blue-hour', lang = 'en' } = Astro.props;
 ---
-<section class="phero on-dark">
-  <svg class="deco" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
-    <g fill="none" stroke="#ffffff14" stroke-width="2">
-      <path d="M40 360V200l120-96 120 96v160M220 360V160l110-90 110 90v200M380 360V230l90-72 90 72v130"/>
-    </g>
-    <path d="M60 372C200 330 300 392 420 356s120-30 160-20" fill="none" stroke="#d94c3d" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round"/>
-    <circle cx="420" cy="356" r="10" fill="#d94c3d"/>
-  </svg>
+<section class="phero on-dark" data-glow>
+  <div class="bg" aria-hidden="true" data-speed="0.18">
+    <Photo name={image} class="ph" sizes="100vw" eager>
+      <svg class="deco" viewBox="0 0 600 400" focusable="false">
+        <g fill="none" stroke="#ffffff14" stroke-width="2"><path d="M40 360V200l120-96 120 96v160M220 360V160l110-90 110 90v200M380 360V230l90-72 90 72v130"/></g>
+      </svg>
+    </Photo>
+  </div>
+  <div class="veil" aria-hidden="true"></div>
   <div class="wrap in">
     <p class="kicker">{kicker}</p>
-    <h1 class="display">{h1}</h1>
+    <h1 class="display" data-split>{h1}</h1>
     <p class="lead">{lead}</p>
     <slot />
   </div>
+  <span class="illu-label">{t(lang).illustration}</span>
 </section>
 <style>
-  .phero { position: relative; overflow: hidden; background: radial-gradient(ellipse at 80% 100%, #3f6b9255, transparent 60%), var(--deep); padding: clamp(140px, 18vw, 220px) 0 clamp(64px, 8vw, 110px); }
-  .deco { position: absolute; right: -40px; bottom: 0; width: min(56vw, 760px); height: auto; }
-  .in { position: relative; }
+  .phero { position: relative; overflow: hidden; background: var(--deep); padding: clamp(150px, 20vw, 260px) 0 clamp(72px, 9vw, 130px); min-height: 72vh; display: flex; align-items: flex-end; }
+  .bg { position: absolute; inset: -14% 0; }
+  html:global(.motion) .bg :global(.ph) { animation: phIn 2s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes phIn { from { transform: scale(1.12); filter: brightness(.5); } }
+  .deco { position: absolute; right: -40px; bottom: 10%; width: min(56vw, 760px); height: auto; }
+  .veil { position: absolute; inset: 0; background: linear-gradient(90deg, #0a1f35f2 0%, #0a1f35bf 45%, #0a1f3540 100%), linear-gradient(0deg, #0a1f35cc, transparent 50%); }
+  .in { position: relative; z-index: 2; }
   h1 { font-size: var(--fs-h1); max-width: 16ch; margin: 16px 0 20px; }
   .lead { max-width: 52ch; }
 </style>

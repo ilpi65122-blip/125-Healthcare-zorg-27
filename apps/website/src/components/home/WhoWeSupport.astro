@@ -1,5 +1,6 @@
 ---
 import SituationScene from '../illustrations/SituationScene.astro';
+import Photo from '../ui/Photo.astro';
 import Icon from '../ui/Icon.astro';
 import { t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
@@ -12,7 +13,7 @@ const w = d.home.who;
     <div class="head">
       <div>
         <p class="kicker">{w.kicker}</p>
-        <h2 id="who-h" class="display h2">{w.title}</h2>
+        <h2 id="who-h" class="display h2" data-split>{w.title}</h2>
       </div>
       <div class="tabs" role="tablist" aria-labelledby="who-h">
         {w.items.map((it, i) => (
@@ -22,7 +23,7 @@ const w = d.home.who;
     </div>
     {w.items.map((it, i) => (
       <div class="panel" role="tabpanel" id={`panel-${it.id}`} aria-labelledby={`tab-${it.id}`} hidden={i !== 0} tabindex="0">
-        <div class="art"><SituationScene variant={it.id} /><span class="illu-label">{d.illustration}</span></div>
+        <div class="art fx-card"><Photo name={`sit-${it.id}`} class="sitimg" sizes="(min-width: 900px) 50vw, 92vw"><SituationScene variant={it.id} /></Photo><span class="illu-label">{d.illustration}</span></div>
         <div class="txt">
           <h3 class="display">{it.title}</h3>
           <p class="lead">{it.text}</p>
@@ -46,6 +47,14 @@ const w = d.home.who;
       });
       if (focus) tab.focus();
     };
+    let touched = false;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let timer = 0;
+    const sec = list.closest('section')!;
+    const auto = () => { if (touched || reduce) return; const cur = tabs.findIndex((t) => t.getAttribute('aria-selected') === 'true'); select(tabs[(cur + 1) % tabs.length]!, false); };
+    new IntersectionObserver(([e]) => { clearInterval(timer); if (e?.isIntersecting && !touched && !reduce) timer = window.setInterval(auto, 5000); }, { threshold: 0.4 }).observe(sec);
+    sec.addEventListener('pointerdown', () => { touched = true; clearInterval(timer); });
+    sec.addEventListener('focusin', () => { touched = true; clearInterval(timer); });
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(tab, false));
       tab.addEventListener('keydown', (e) => {
@@ -63,10 +72,19 @@ const w = d.home.who;
   .tabs { display: flex; flex-wrap: wrap; gap: 6px; padding: 6px; border-radius: var(--pill); background: var(--paper); border: 1px solid var(--line); }
   .tabs button { min-height: 44px; padding: 0 18px; border: 0; border-radius: var(--pill); background: transparent; font: 800 15px var(--font); color: var(--ink); cursor: pointer; }
   .tabs button:hover { background: var(--sky); }
-  .tabs button[aria-selected='true'] { background: var(--deep); color: #fff; }
+  .tabs button { transition: background .25s, color .25s; }
+  .tabs button[aria-selected='true'] { background: var(--deep); color: #fff; box-shadow: 0 8px 20px -8px #163a5f; }
   .panel { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
   .panel[hidden] { display: none; }
-  .art { position: relative; }
+  .art { position: relative; border-radius: 20px; overflow: hidden; box-shadow: 0 40px 80px -40px #163a5f99; }
+  .art :global(.sitimg) { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  html:global(.motion) .panel:not([hidden]) .art { animation: panelIn .7s cubic-bezier(.2,.8,.2,1); }
+  html:global(.motion) .panel:not([hidden]) .txt > * { animation: txtIn .7s cubic-bezier(.2,.8,.2,1) both; }
+  html:global(.motion) .panel:not([hidden]) .txt > *:nth-child(2) { animation-delay: .06s; }
+  html:global(.motion) .panel:not([hidden]) .txt > *:nth-child(3) { animation-delay: .12s; }
+  html:global(.motion) .panel:not([hidden]) .txt > *:nth-child(4) { animation-delay: .18s; }
+  @keyframes panelIn { from { opacity: 0; transform: scale(.96); clip-path: inset(8% round 20px); } to { opacity: 1; transform: none; clip-path: inset(0 round 20px); } }
+  @keyframes txtIn { from { opacity: 0; transform: translateY(18px); } }
   .txt h3 { font-size: clamp(32px, 3.6vw, 52px); margin-bottom: 14px; }
   .txt ul { list-style: none; padding: 0; margin: 24px 0; display: grid; gap: 10px; }
   .txt li { display: flex; gap: 10px; align-items: center; font-weight: 600; }

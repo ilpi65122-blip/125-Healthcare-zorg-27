@@ -1,17 +1,19 @@
 ---
 import Icon from '../ui/Icon.astro';
+import Photo from '../ui/Photo.astro';
 import { t, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 const s = d.home.services;
 const icons = ['home', 'heart', 'clock', 'wallet'];
+const imgs = ['home-evening', 'sit-family', 'sit-adult', 'sit-moving-out'];
 const pad = (n: number) => String(n).padStart(2, '0');
 ---
 <section id="trades" class="band" aria-labelledby="svc-h">
   <div class="wrap">
     <div class="head">
-      <div><p class="kicker">{s.kicker}</p><h2 id="svc-h" class="display h2">{s.title}</h2></div>
+      <div><p class="kicker">{s.kicker}</p><h2 id="svc-h" class="display h2" data-split>{s.title}</h2></div>
       <div class="ctrl">
         <p class="count" aria-live="polite"><span class="count__i">01</span> / {pad(s.items.length)} <span class="count__t">{s.items[0]!.title}</span></p>
         <button type="button" class="nav-btn" data-dir="-1" aria-label={d.cta.prev}><Icon name="arrow" size={22} /></button>
@@ -21,8 +23,9 @@ const pad = (n: number) => String(n).padStart(2, '0');
   </div>
   <ul class="track" aria-labelledby="svc-h">
     {s.items.map((it, i) => (
-      <li class="slide" data-title={it.title} aria-label={`${pad(i + 1)} / ${pad(s.items.length)}: ${it.title}`}>
-        <span class="ico"><Icon name={icons[i]!} size={34} /></span>
+      <li class="slide fx-card" data-title={it.title} aria-label={`${pad(i + 1)} / ${pad(s.items.length)}: ${it.title}`}>
+        <div class="slide__img"><Photo name={imgs[i]!} class="ph" sizes="(min-width: 700px) 460px, 78vw" widths={[640, 960]}><div class="ph"></div></Photo></div>
+        <span class="ico"><Icon name={icons[i]!} size={30} /></span>
         <h3 class="display">{it.title}</h3>
         <p>{it.text}</p>
         <ul>{it.points.map((p) => <li>{p}</li>)}</ul>
@@ -68,12 +71,16 @@ const pad = (n: number) => String(n).padStart(2, '0');
     overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)));
     scrollbar-width: thin;
   }
-  .slide { scroll-snap-align: start; background: var(--deep); color: #fff; border-radius: 20px; padding: 32px; min-height: 360px; display: flex; flex-direction: column; }
+  .slide { scroll-snap-align: start; background: var(--deep); color: #fff; border-radius: 20px; padding: 28px; min-height: 520px; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; }
+  .slide__img { position: absolute; inset: 0; z-index: -2; overflow: hidden; }
+  .slide__img :global(.ph) { transition: transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .slide:hover .slide__img :global(.ph) { transform: scale(1.08); }
+  .slide::before { content: ''; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, #0a1f3500 25%, #0a1f35d9 68%, #0a1f35f7 100%); }
   .slide:nth-child(2) { background: #1f4b74; }
   .slide:nth-child(3) { background: var(--deep-2); }
   .slide:nth-child(4) { background: #2a557f; }
-  .ico { color: var(--warm); margin-bottom: auto; }
-  .slide h3 { font-size: 40px; margin-top: 60px; }
+  .ico { position: absolute; top: 22px; left: 22px; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 16px; color: #fff; background: #0c1a2b8c; border: 1px solid var(--hairline); backdrop-filter: blur(10px); }
+  .slide h3 { font-size: 40px; }
   .slide p { margin-top: 10px; color: #d6e2ee; }
   .slide ul { list-style: none; padding: 0; margin: 20px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .slide ul li { padding: 6px 12px; border-radius: var(--pill); border: 1px solid var(--hairline); font-size: 14px; font-weight: 600; }

@@ -1,31 +1,45 @@
 ---
 import Icon from '../ui/Icon.astro';
+import Photo from '../ui/Photo.astro';
 import { t, href, type Lang } from '../../i18n/ui';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
-const w = t(lang).home.what;
+const d = t(lang);
+const w = d.home.what;
 ---
-<section id="services" class="band" aria-labelledby="what-h">
+<section id="services" class="band what" aria-labelledby="what-h">
+  <div class="blob" aria-hidden="true"></div>
   <div class="wrap">
     <div class="top">
+      <div>
+        <p class="kicker reveal">{w.kicker}</p>
+        <h2 id="what-h" class="display h2 statement" data-split>{w.statement}</h2>
+      </div>
       <div class="reveal">
-        <p class="kicker">{w.kicker}</p>
-        <h2 id="what-h" class="display h2 statement">{w.statement}</h2>
         <p class="lead">{w.body}</p>
         <ul class="svc">{w.services.map((s) => <li><Icon name="check" size={20} />{s}</li>)}</ul>
       </div>
-      <aside class="spec reveal" aria-label={w.spec.title}>
+    </div>
+
+    <figure class="wide wipe">
+      <div class="wide__img" data-speed="0.12">
+        <Photo name="morning-street" class="ph" sizes="(min-width: 1600px) 1500px, 94vw"><div class="ph ph--fallback"></div></Photo>
+      </div>
+      <aside class="spec" aria-label={w.spec.title}>
         <p class="spec__t">{w.spec.title}</p>
         <dl>{w.spec.rows.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
         <p class="spec__n">{w.spec.note}</p>
       </aside>
-    </div>
+      <span class="illu-label">{d.illustration}</span>
+    </figure>
+
     <ul class="cards">
-      {w.cards.map((c) => (
-        <li class="card reveal">
-          <a href={href(lang, c.href)}>
-            <span class="card__t">{c.title} <Icon name="arrow" size={22} /></span>
+      {w.cards.map((c, i) => (
+        <li class="reveal" style={`transition-delay:${i * 90}ms`}>
+          <a class="card fx-card" href={href(lang, c.href)}>
+            <span class="card__t">{c.title}</span>
             <span class="card__x">{c.text}</span>
+            <span class="card__go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
           </a>
         </li>
       ))}
@@ -33,23 +47,36 @@ const w = t(lang).home.what;
   </div>
 </section>
 <style>
-  .top { display: grid; grid-template-columns: 1.5fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
-  .statement { margin: 14px 0 22px; max-width: 16ch; font-size: clamp(38px, 5.4vw, 84px); }
-  .svc { list-style: none; padding: 0; margin: 28px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
-  .svc li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--pill); background: var(--sky); font-weight: 600; }
+  .what { overflow: hidden; }
+  .blob { position: absolute; width: 60vw; height: 60vw; right: -20vw; top: -20vw; border-radius: 50%; background: radial-gradient(closest-side, #e3eef8, transparent); pointer-events: none; }
+  .top { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: end; }
+  .statement { margin-top: 14px; max-width: 14ch; font-size: clamp(40px, 5.6vw, 92px); }
+  .svc { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .svc li { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: var(--pill); background: var(--sky); font-weight: 600; transition: background .25s, color .25s; }
+  .svc li:hover { background: var(--deep); color: #fff; }
   .svc :global(svg) { color: var(--coral-ink); }
-  .spec { background: var(--deep); color: #fff; border-radius: 20px; padding: 28px; box-shadow: 0 30px 60px -30px #0f2b4799; }
-  .spec__t { font-family: var(--display); font-variation-settings: 'wdth' 80; font-weight: 800; text-transform: uppercase; font-size: 24px; margin-bottom: 14px; }
+  .svc li:hover :global(svg) { color: var(--warm); }
+
+  .wide { position: relative; margin: clamp(48px, 7vw, 96px) 0 0; height: clamp(360px, 52vw, 680px); border-radius: 20px; overflow: hidden; background: var(--deep); }
+  .wide__img { position: absolute; inset: -12% 0; }
+  .ph--fallback { background: linear-gradient(160deg, #3f6b92, #ffd9a0 70%, #d98a6a); }
+  .spec { position: absolute; right: clamp(16px, 3vw, 40px); bottom: clamp(16px, 3vw, 40px); width: min(400px, calc(100% - 32px)); color: #fff; border-radius: 20px; padding: 26px;
+    background: #0c1a2bb8; border: 1px solid var(--hairline); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 30px 60px -30px #000c; }
+  .spec__t { font-family: var(--display); font-variation-settings: 'wdth' 80; font-weight: 800; text-transform: uppercase; font-size: 24px; margin-bottom: 10px; }
   .spec dl { margin: 0; }
-  .spec dl div { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-top: 1px solid var(--hairline); }
-  .spec dt { color: #b9c8d8; }
-  .spec dd { margin: 0; font-weight: 800; text-align: right; }
-  .spec__n { margin-top: 12px; font-size: 14px; color: #b9c8d8; }
-  .cards { list-style: none; padding: 0; margin: clamp(48px, 7vw, 96px) 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .card a { display: flex; flex-direction: column; gap: 10px; height: 100%; padding: 28px; border-radius: var(--radius); background: var(--card); border: 1px solid var(--line); text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
-  .card a:hover { border-color: var(--coral); transform: translateY(-3px); box-shadow: 0 20px 40px -24px #163a5f66; }
-  .card__t { display: flex; justify-content: space-between; align-items: center; font-family: var(--display); font-variation-settings: 'wdth' 80; font-weight: 800; text-transform: uppercase; font-size: 28px; }
-  .card__t :global(svg) { color: var(--coral); }
-  .card__x { color: var(--soft); }
-  @media (max-width: 900px) { .top, .cards { grid-template-columns: 1fr; } }
+  .spec dl div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-top: 1px solid var(--hairline); }
+  .spec dt { color: #b9c8d8; } .spec dd { margin: 0; font-weight: 800; text-align: right; }
+  .spec__n { margin-top: 10px; font-size: 14px; color: #b9c8d8; }
+  .illu-label { left: 14px; right: auto; top: 12px; bottom: auto; }
+
+  .cards { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .card { display: flex; flex-direction: column; gap: 10px; height: 100%; min-height: 240px; padding: 30px; border-radius: 20px; background: var(--card); border: 1px solid var(--line); text-decoration: none; overflow: hidden; }
+  .card:hover { border-color: var(--coral); box-shadow: 0 30px 60px -30px #163a5f88; }
+  .card__t { font-family: var(--display); font-variation-settings: 'wdth' 80; font-weight: 800; text-transform: uppercase; font-size: 32px; line-height: 1; }
+  .card__x { color: var(--soft); max-width: 32ch; }
+  .card__go { margin-top: auto; align-self: flex-start; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--deep); color: #fff; transition: background .25s, transform .35s cubic-bezier(.2,.8,.2,1); }
+  .card:hover .card__go { background: var(--coral); transform: translateX(6px) rotate(-30deg); }
+  .card::after { background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), #d94c3d1f, transparent 60%) !important; }
+  @media (max-width: 900px) { .top, .cards { grid-template-columns: 1fr; } .spec { position: absolute; } }
+  @media (max-width: 600px) { .wide { height: auto; } .wide__img { position: relative; inset: auto; height: 300px; } .spec { position: relative; right: auto; bottom: auto; width: auto; margin: -60px 12px 12px; } }
 </style>
