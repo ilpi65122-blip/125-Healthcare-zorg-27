@@ -10,29 +10,38 @@ const q = d.home.quality;
 // Each fact renders only when its flag in src/data/claims.ts is true (docs/07-compliance.md).
 const facts = q.facts.filter((f) => hasClaim(f.claim as ClaimKey));
 ---
-<section id="finish" class="quality on-dark" aria-labelledby="q-h">
-  <div class="bg" aria-hidden="true" data-zoom><Photo name="town-aerial" class="ph" sizes="100vw"><div class="ph"></div></Photo></div>
-  <div class="tint" aria-hidden="true"></div>
-  <div class="wrap in">
-    <h2 id="q-h" class="display" data-split>{q.title}</h2>
-    {facts.length > 0 ? (
-      <ul class="facts">{facts.map((f) => <li class="reveal"><Icon name="check" />{f.title}</li>)}</ul>
-    ) : (
-      <p class="pending reveal">{q.pending}</p>
-    )}
+<section id="quality" class="band quality" aria-labelledby="q-h">
+  <div class="wrap grid">
+    <div class="pic wipe" aria-hidden="true">
+      <div class="pic__in" data-speed="0.06"><Photo name="care-report" class="ph" sizes="(max-width: 900px) 90vw, 40vw"><div class="ph"></div></Photo></div>
+      <span class="illu-label">{d.illustration}</span>
+    </div>
+    <div class="txt">
+      <h2 id="q-h" class="display" data-split>{q.title}</h2>
+      <p class="sub">{q.sub}</p>
+      {facts.length > 0 ? (
+        <ul class="facts">{facts.map((f) => <li class="reveal"><Icon name="check" />{f.title}</li>)}</ul>
+      ) : (
+        <p class="pending reveal"><span class="pulse" aria-hidden="true"></span>{q.pending}</p>
+      )}
+    </div>
   </div>
-  <span class="illu-label">{d.illustration}</span>
 </section>
 <style>
-  .quality { position: relative; overflow: hidden; padding-block: clamp(110px, 14vw, 200px); background: var(--deep); }
-  .bg { position: absolute; inset: 0; }
-  .tint { position: absolute; inset: 0; background: linear-gradient(100deg, #0f2b47f2 0%, #163a5fd9 40%, #163a5f80 70%, #d94c3d73 100%); }
-  .tint::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: linear-gradient(90deg, var(--coral), var(--warm)); }
-  .in { position: relative; z-index: 2; }
-  h2 { font-size: clamp(60px, 11vw, 200px); line-height: .86; max-width: 11ch; text-shadow: 0 10px 40px #0a1f3580; }
-  h2 :global(.w:last-child) { color: var(--warm); }
-  .facts { list-style: none; padding: 0; margin: 40px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
-  .facts li { display: flex; gap: 12px; align-items: center; padding: 20px; border-radius: var(--radius); background: #ffffff1f; font-weight: 800; font-size: 18px; }
-  .pending { margin-top: 28px; max-width: 46ch; font-size: 21px; font-weight: 800; color: #fff; }
-  @media (max-width: 900px) { .facts { grid-template-columns: 1fr; } }
+  .quality { background: var(--paper); }
+  .grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .pic { position: relative; aspect-ratio: 4 / 5; border-radius: 999px 999px 36px 36px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--sky); }
+  .pic__in { position: absolute; inset: -8% 0; }
+  :global(html.motion) .pic.wipe { clip-path: inset(40% 0 0 0 round 999px 999px 36px 36px); }
+  :global(html.motion) .pic.wipe.is-in { clip-path: inset(0 round 999px 999px 36px 36px); }
+  h2 { font-size: clamp(50px, 7.5vw, 120px); line-height: .95; max-width: 9ch; }
+  h2 :global(.w:last-child) { font-style: italic; color: var(--sage-ink); }
+  .sub { margin-top: 20px; color: var(--soft); font-size: 19px; max-width: 40ch; }
+  .facts { list-style: none; padding: 0; margin: 32px 0 0; display: grid; gap: 12px; }
+  .facts li { display: flex; gap: 12px; align-items: center; padding: 18px 20px; border-radius: 20px; background: var(--sky); font-weight: 600; }
+  .pending { display: flex; gap: 14px; align-items: flex-start; margin-top: 30px; padding: 22px; border-radius: 24px; background: var(--card); max-width: 46ch; font-size: 18px; font-weight: 600; }
+  .pulse { flex: none; width: 12px; height: 12px; margin-top: 7px; border-radius: 50%; background: var(--coral); box-shadow: 0 0 0 0 #c75b3566; }
+  :global(html.motion) .pulse { animation: pulse 2s infinite; }
+  @keyframes pulse { to { box-shadow: 0 0 0 14px #c75b3500; } }
+  @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } .pic { max-width: 420px; } }
 </style>

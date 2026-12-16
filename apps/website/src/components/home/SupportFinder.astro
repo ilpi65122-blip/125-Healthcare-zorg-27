@@ -1,0 +1,169 @@
+---
+/**
+ * "Which support fits?": three quick questions, answered on the page only.
+ * Nothing is stored or sent, and no health questions are asked (docs/07-compliance.md).
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Icon from '../ui/Icon.astro';
+import { t, href, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const f = d.home.finder;
+const who = d.home.who.items;
+const files = import.meta.glob<{ default: ImageMetadata }>('../../assets/gen/*.webp', { eager: true });
+const pick = (...names: string[]) => names.map((n) => files[`../../assets/gen/${n}.webp`]?.default).find(Boolean);
+const photos: Record<string, ImageMetadata | undefined> = {
+  'young-parent': pick('parent-window'),
+  'moving-out': pick('first-keys'),
+  family: pick('breakfast'),
+  adult: pick('canal-walk'),
+};
+const qs = [f.q1, f.q2, f.q3];
+const data = {
+  who: Object.fromEntries(who.map((w) => [w.id, { title: w.title, points: w.points }])),
+  focus: Object.fromEntries(f.q3.a.map((a) => [a.id, a.label.toLowerCase()])),
+  next: f.result.next,
+  nextHref: Object.fromEntries(Object.entries(f.result.nextHref).map(([k, v]) => [k, href(lang, v)])),
+};
+---
+<section id="finder" class="band finder" aria-labelledby="finder-h">
+  <div class="wrap grid">
+    <div class="intro">
+      <p class="kicker">{f.kicker}</p>
+      <h2 id="finder-h" class="display h2">{f.title} <em>{f.titleEm}</em></h2>
+      <p class="privacy"><Icon name="lock" size={18} />{f.privacy}</p>
+      <ol class="dots" aria-hidden="true">{[0, 1, 2, 3].map((i) => <li data-i={i} class={i === 0 ? 'on' : ''}></li>)}</ol>
+    </div>
+
+    <div class="stage" aria-live="polite">
+      {qs.map((q, qi) => (
+        <fieldset class="step" data-step={qi} hidden={qi !== 0}>
+          <legend class="display q"><span class="qn">{qi + 1}/3</span>{q.q}</legend>
+          <div class={`opts opts--${qi}`}>
+            {q.a.map((a: { id: string; label: string; hint?: string }) => (
+              <button type="button" class="opt" data-q={qi} data-v={a.id}>
+                <span class="opt__l">{a.label}</span>
+                {a.hint && <span class="opt__h">{a.hint}</span>}
+                <span class="opt__go" aria-hidden="true"><Icon name="arrow" size={18} /></span>
+              </button>
+            ))}
+          </div>
+          {qi > 0 && <button type="button" class="back">{f.back}</button>}
+        </fieldset>
+      ))}
+
+      <div class="step result" data-step="3" hidden>
+        <div class="res__img">
+          {Object.entries(photos).map(([id, src]) => src && <Image src={src} alt="" data-who={id} widths={[480, 800].filter((w) => w <= src.width)} sizes="(max-width: 900px) 90vw, 30vw" format="webp" quality={78} loading="lazy" />)}
+          <span class="illu-label">{d.illustration}</span>
+        </div>
+        <div class="res__txt">
+          <p class="kicker">{f.result.kicker}</p>
+          <h3 class="display res__title"></h3>
+          <p class="res__lead">{f.result.lead} <strong class="res__focus"></strong>.</p>
+          <ul class="res__pts"></ul>
+          <div class="res__ctas">
+            <a class="pill pill--primary res__next" href="#"><span></span><span class="dot" aria-hidden="true"></span></a>
+            <a class="pill pill--ghost" href={href(lang, '/support/')}>{f.result.more}</a>
+          </div>
+          <button type="button" class="back restart">{f.restart}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="application/json" class="finder__data" set:html={JSON.stringify(data)} />
+</section>
+
+<script>
+  const sec = document.querySelector<HTMLElement>('#finder');
+  if (sec) {
+    const data = JSON.parse(sec.querySelector('.finder__data')!.textContent!);
+    const steps = [...sec.querySelectorAll<HTMLElement>('.step')];
+    const dots = [...sec.querySelectorAll<HTMLElement>('.dots li')];
+    const ans: string[] = [];
+    let cur = 0;
+    const show = (n: number) => {
+      steps[cur]!.hidden = true;
+      cur = n;
+      const s = steps[n]!;
+      s.hidden = false;
+      s.classList.remove('enter'); void s.offsetWidth; s.classList.add('enter');
+      dots.forEach((d, i) => d.classList.toggle('on', i <= n));
+      if (n === 3) render();
+      (s.querySelector<HTMLElement>('.opt, .res__title') ?? s).focus?.({ preventScroll: true });
+    };
+    const render = () => {
+      const [role, who, focus] = ans as [string, string, string];
+      const w = data.who[who];
+      sec.querySelector('.res__title')!.textContent = w.title;
+      sec.querySelector('.res__focus')!.textContent = data.focus[focus];
+      sec.querySelector('.res__pts')!.innerHTML = w.points.map((p: string) => `<li>${p.replace(/</g, '&lt;')}</li>`).join('');
+      const a = sec.querySelector<HTMLAnchorElement>('.res__next')!;
+      a.href = data.nextHref[role]; a.querySelector('span')!.textContent = data.next[role];
+      sec.querySelectorAll<HTMLElement>('.res__img img').forEach((img) => img.classList.toggle('on', img.dataset.who === who));
+    };
+    sec.querySelector<HTMLElement>('.res__title')!.tabIndex = -1;
+    sec.querySelectorAll<HTMLButtonElement>('.opt').forEach((b) => b.addEventListener('click', () => {
+      const q = Number(b.dataset.q);
+      ans[q] = b.dataset.v!;
+      b.classList.add('picked');
+      setTimeout(() => { b.classList.remove('picked'); show(q + 1); }, 220);
+    }));
+    sec.querySelectorAll<HTMLButtonElement>('.back').forEach((b) => b.addEventListener('click', () => show(b.classList.contains('restart') ? 0 : cur - 1)));
+  }
+</script>
+
+<style>
+  .finder { background: var(--paper); }
+  .grid { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .intro { position: sticky; top: 120px; }
+  .intro h2 { margin: 16px 0 20px; }
+  .intro h2 em { display: block; }
+  .privacy { display: flex; gap: 10px; align-items: flex-start; color: var(--soft); font-size: 15px; max-width: 36ch; }
+  .privacy :global(svg) { flex: none; color: var(--sage-ink); margin-top: 2px; }
+  .dots { list-style: none; display: flex; gap: 8px; padding: 0; margin: 28px 0 0; }
+  .dots li { width: 30px; height: 6px; border-radius: 6px; background: var(--line); transition: background .4s, width .4s; }
+  .dots li.on { background: var(--sage-ink); width: 46px; }
+
+  .stage { position: relative; min-height: 460px; padding: clamp(22px, 3vw, 40px); border-radius: 36px; background: linear-gradient(160deg, #fff, var(--card)); border: 1px solid var(--line); box-shadow: var(--shadow-lg); }
+  .step { border: 0; margin: 0; padding: 0; min-width: 0; }
+  :global(html.motion) .step.enter { animation: stepin .55s cubic-bezier(.2,.8,.2,1); }
+  @keyframes stepin { from { opacity: 0; transform: translateX(24px); } }
+  .q { display: flex; flex-direction: column; gap: 8px; font-size: clamp(26px, 2.6vw, 38px); margin-bottom: 24px; padding: 0; }
+  .qn { font: 600 13px var(--font); color: var(--sage-ink); letter-spacing: .04em; }
+  .opts { display: grid; gap: 12px; }
+  .opts--1, .opts--2 { grid-template-columns: 1fr 1fr; }
+  .opt { position: relative; display: grid; gap: 4px; text-align: left; padding: 18px 56px 18px 20px; min-height: 64px; border-radius: 20px; border: 1.5px solid var(--line); background: #fff; color: var(--ink); cursor: pointer; font: 600 17px var(--font); transition: border-color .25s, background .25s, transform .25s, box-shadow .25s; }
+  .opt:hover { border-color: var(--sage); background: #f6faf6; transform: translateY(-2px); box-shadow: 0 14px 30px -18px #2f6b5580; }
+  .opt.picked { background: var(--deep); color: #fff; border-color: var(--deep); }
+  .opt__h { font-weight: 400; font-size: 14px; color: var(--soft); }
+  .opt.picked .opt__h { color: #d4e3dc; }
+  .opt__go { position: absolute; right: 16px; top: 50%; translate: 0 -50%; width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--sky); color: var(--sage-ink); transition: transform .25s; }
+  .opt:hover .opt__go { transform: translateX(3px); }
+  .back { margin-top: 20px; border: 0; background: none; color: var(--soft); font: 600 15px var(--font); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; min-height: 40px; padding: 0; }
+
+  .result { display: grid; grid-template-columns: .9fr 1.1fr; gap: 28px; align-items: center; }
+  .result[hidden] { display: none; }
+  .res__img { position: relative; aspect-ratio: 4 / 5; border-radius: 200px 200px 28px 28px; overflow: hidden; background: var(--sky); }
+  .res__img :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.06); transition: opacity .6s, transform 1.2s cubic-bezier(.2,.8,.2,1); }
+  .res__img :global(img.on) { opacity: 1; transform: none; }
+  .res__title { font-size: clamp(28px, 3vw, 42px); margin: 12px 0 10px; outline: none; }
+  .res__lead { color: var(--soft); }
+  .res__lead strong { color: var(--sage-ink); }
+  .res__pts { list-style: none; padding: 0; margin: 18px 0 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+  .res__pts :global(li) { padding: 7px 14px; border-radius: var(--pill); background: var(--sky); font-weight: 600; font-size: 14px; }
+  .res__ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+
+  @media (max-width: 960px) {
+    .grid { grid-template-columns: 1fr; }
+    .intro { position: static; }
+  }
+  @media (max-width: 620px) {
+    .opts--1, .opts--2 { grid-template-columns: 1fr; }
+    .result { grid-template-columns: 1fr; }
+    .res__img { aspect-ratio: 4 / 3; border-radius: 28px; }
+    .stage { min-height: 0; border-radius: 28px; }
+  }
+</style>

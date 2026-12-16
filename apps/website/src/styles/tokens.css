@@ -1,41 +1,47 @@
-/* Zorg 27 design tokens. Structure mirrors Excalibur BCR (--max, --pad, --glass, --hairline). */
+/* Zorg 27 design tokens: warm care palette (cream, evergreen, sage, terracotta). */
 :root {
   /* palette */
-  --deep: #163a5f;        /* harbour blue: hero, dark bands */
-  --deep-2: #0f2b47;      /* shadow side of deep */
-  --sky: #e3eef8;         /* calm surface */
-  --card: #f5f9fc;        /* card surface on white */
-  --paper: #ffffff;
-  --ink: #13253a;         /* body text */
-  --soft: #4a5d72;        /* secondary text */
-  --line: #d5e0ea;        /* rules, borders */
-  --coral: #d94c3d;       /* primary action, marker */
-  --coral-ink: #b53a2e;   /* coral text on white, hover */
-  --warm: #ffd9a0;        /* light in illustrations, highlights */
+  --deep: #123f3a;        /* evergreen: dark bands */
+  --deep-2: #0b2b28;      /* shadow side of deep */
+  --sky: #e7f0e8;         /* sage mist: calm surface */
+  --card: #f4efe6;        /* oat: card surface */
+  --paper: #fbf8f3;       /* warm cream page */
+  --white: #ffffff;
+  --ink: #17302c;         /* body text */
+  --soft: #4b615c;        /* secondary text */
+  --line: #e3dccf;        /* rules, borders */
+  --coral: #c75b35;       /* terracotta: primary action */
+  --coral-ink: #a3461f;   /* terracotta text, hover */
+  --warm: #f7c89b;        /* apricot highlight */
+  --sage: #9cc3a8;        /* sage accent */
+  --sage-ink: #2f6b55;    /* sage text */
+  --lilac: #d9d3ee;       /* soft accent */
 
   /* glass header (from reference) */
-  --glass: #0c1a2b9e;
-  --hairline: #ffffff29;
+  --glass: #fbf8f3cc;
+  --hairline: #17302c14;
 
   /* layout (from reference) */
-  --max: 1600px;
+  --max: 1440px;
   --read: 68ch;
   --pad: clamp(20px, 5vw, 64px);
-  --radius: 16px;
+  --radius: 24px;
   --pill: 999px;
 
   /* type */
   --font: "Figtree", system-ui, sans-serif;
-  --display: "Archivo Variable", "Archivo", "Arial Narrow", sans-serif;
+  --display: "Fraunces Variable", "Fraunces", Georgia, serif;
   --fs-body: 17px;
-  --fs-h1: clamp(40px, 6vw, 80px);
+  --fs-h1: clamp(42px, 5.6vw, 84px);
   --fs-h2: clamp(30px, 4vw, 52px);
   --fs-h3: 20px;
   --lh-body: 1.55;
-  --lh-head: 1.02;
+  --lh-head: 1.06;
 
   /* focus */
-  --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--coral);
+  --focus: 0 0 0 3px var(--paper), 0 0 0 6px var(--sage-ink);
+  --shadow: 0 1px 2px #17302c0d, 0 12px 40px -12px #17302c2e;
+  --shadow-lg: 0 2px 4px #17302c0f, 0 30px 80px -24px #17302c47;
 }
 
 @media (prefers-reduced-motion: reduce) {

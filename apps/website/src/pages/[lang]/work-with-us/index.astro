@@ -24,7 +24,7 @@ const { errors, values, formError } = state;
 const e = (k: string) => (errors[k] ? f.errors[errors[k]!] : undefined);
 const common = { requiredLabel: f.required, optionalLabel: f.optional, choose: f.choose };
 ---
-<Page lang={lang} data={entry.data} image="team-office">
+<Page lang={lang} data={entry.data} image="care-report">
   <Content />
   <FormShell lang={lang} errors={errors} labels={{ name: j.name, email: j.email, phone: j.phone, role: j.role, registrationNumber: j.registrationNumber, message: j.message, consent: f.privacyLink }} formError={formError} submit={t(lang).cta.apply} consentValue={values.consent}>
     <div class="row">

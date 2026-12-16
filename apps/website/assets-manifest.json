@@ -1,18 +1,6 @@
 {
   "_note": "Generated illustrations (Higgsfield). The import-images workflow downloads each URL, converts it to WebP and commits it to src/assets/gen/<name>.webp.",
   "images": {
-    "hero-street": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151758_78a1b71a-9e96-4362-a5ce-b486e2522212.png",
-    "home-evening": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151850_b9e82386-15b9-472a-a5c8-d7a6ba9224ea.png",
-    "morning-street": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151757_85a47435-32a9-4289-9552-e527acfe06b0.png",
-    "sit-young-parent": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151758_27f880ff-ce7c-4008-bf47-5a2cf59d7f03.png",
-    "sit-moving-out": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151848_1e8dba2f-2b83-4ffa-a38e-e2ab4e9044e6.png",
-    "sit-family": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151847_d991e950-1ecd-4a81-bd28-4dbcb2e8fee5.png",
-    "sit-adult": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151846_2734d4df-f06c-4fcf-a5a6-fdf34e8058d2.png",
-    "desk-plan": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151939_969018cb-2a5d-4586-b033-22cee03703d2.png",
-    "front-door": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151758_9627c8a5-bc09-42ef-b184-63ac08a53107.png",
-    "town-aerial": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151939_fc514f42-ec00-4614-ae20-7d4d627ee661.png",
-    "canal-blue-hour": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151939_29fd6b0e-6e0e-4ab6-9890-5d18a137d865.png",
-    "team-office": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_151940_8d31b875-6408-479c-be8d-8da210faf699.png",
     "care-kitchen": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_153914_8658c3a9-652e-49e2-88e6-cf1891e3ac98.png",
     "plan-hands": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_153912_921ba12d-e0a5-449b-8a4c-83222894464d.png",
     "parent-window": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_153912_8b7ea27d-f1af-407c-a8f9-949d8e0948c9.png",
@@ -22,6 +10,7 @@
     "breakfast": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_153955_d882b0a6-febc-4783-94d0-79345a6b8061.png",
     "coach-bike": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_153956_f20fa339-1fb6-458a-a58e-54feee0242c1.png",
     "care-morning": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_154123_bc9460eb-0d76-4e84-b461-dea496b14420.png",
-    "care-evening": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_154123_8f98dc95-ba25-4e27-beec-ce4e34a7af65.png"
+    "care-evening": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_154123_8f98dc95-ba25-4e27-beec-ce4e34a7af65.png",
+    "care-report": "https://d8j0ntlcm91z4.cloudfront.net/user_3JxUHGPG0cZuLOOXGmy7ckDr2Qe/hf_20261216_154859_fdc9a166-d284-4579-b814-e826414ccd35.png"
   }
 }

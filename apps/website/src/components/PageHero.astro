@@ -1,34 +1,49 @@
 ---
+/** Inner-page header: light, with the page's scene in an arched window and a small sun on its arc. */
 import Photo from './ui/Photo.astro';
 import { t, type Lang } from '../i18n/ui';
 interface Props { kicker: string; h1: string; lead: string; image?: string; lang?: Lang }
-const { kicker, h1, lead, image = 'canal-blue-hour', lang = 'en' } = Astro.props;
+const { kicker, h1, lead, image = 'coach-bike', lang = 'en' } = Astro.props;
 ---
-<section class="phero on-dark" data-glow>
-  <div class="bg" aria-hidden="true" data-speed="0.18">
-    <Photo name={image} class="ph" sizes="100vw" eager>
-      <svg class="deco" viewBox="0 0 600 400" focusable="false">
-        <g fill="none" stroke="#ffffff14" stroke-width="2"><path d="M40 360V200l120-96 120 96v160M220 360V160l110-90 110 90v200M380 360V230l90-72 90 72v130"/></g>
-      </svg>
-    </Photo>
+<section class="phero">
+  <i class="blob b1" aria-hidden="true"></i><i class="blob b2" aria-hidden="true"></i>
+  <div class="wrap grid">
+    <div class="in">
+      <p class="kicker">{kicker}</p>
+      <h1 class="display" data-split>{h1}</h1>
+      <p class="lead">{lead}</p>
+      <slot />
+    </div>
+    <div class="vis" aria-hidden="true">
+      <svg class="arc" viewBox="0 0 400 400"><path d="M30 230 A170 170 0 0 1 370 230" /></svg>
+      <i class="sun"></i>
+      <div class="arch">
+        <div class="arch__in" data-speed="0.08"><Photo name={image} class="ph" sizes="(max-width: 900px) 80vw, 36vw" eager><div class="ph fb"></div></Photo></div>
+        <span class="illu-label">{t(lang).illustration}</span>
+      </div>
+    </div>
   </div>
-  <div class="veil" aria-hidden="true"></div>
-  <div class="wrap in">
-    <p class="kicker">{kicker}</p>
-    <h1 class="display" data-split>{h1}</h1>
-    <p class="lead">{lead}</p>
-    <slot />
-  </div>
-  <span class="illu-label">{t(lang).illustration}</span>
 </section>
 <style>
-  .phero { position: relative; overflow: hidden; background: var(--deep); padding: clamp(150px, 20vw, 260px) 0 clamp(72px, 9vw, 130px); min-height: 72vh; display: flex; align-items: flex-end; }
-  .bg { position: absolute; inset: -14% 0; }
-  html:global(.motion) .bg :global(.ph) { animation: phIn 2s cubic-bezier(.2,.8,.2,1) both; }
-  @keyframes phIn { from { transform: scale(1.12); filter: brightness(.5); } }
-  .deco { position: absolute; right: -40px; bottom: 10%; width: min(56vw, 760px); height: auto; }
-  .veil { position: absolute; inset: 0; background: linear-gradient(90deg, #0a1f35f2 0%, #0a1f35bf 45%, #0a1f3540 100%), linear-gradient(0deg, #0a1f35cc, transparent 50%); }
-  .in { position: relative; z-index: 2; }
-  h1 { font-size: var(--fs-h1); max-width: 16ch; margin: 16px 0 20px; }
+  .phero { position: relative; overflow: hidden; padding: clamp(130px, 15vw, 180px) 0 clamp(48px, 6vw, 90px); background: radial-gradient(70% 70% at 85% 20%, #e6f0e6, transparent 60%), radial-gradient(60% 60% at 0% 100%, #f6eadb, transparent 60%), var(--paper); }
+  .blob { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .5; pointer-events: none; }
+  .b1 { width: 30vw; height: 30vw; left: -8vw; top: 20%; background: #cfe3d4; }
+  .b2 { width: 22vw; height: 22vw; right: 30%; top: -6vw; background: #e5def5; }
+  :global(html.motion) .b1 { animation: drift 18s ease-in-out infinite alternate; }
+  @keyframes drift { to { transform: translate(5vw, -3vw) scale(1.1); } }
+  .grid { position: relative; display: grid; grid-template-columns: 1.25fr .75fr; gap: clamp(32px, 5vw, 80px); align-items: center; }
+  h1 { font-size: clamp(40px, 5vw, 76px); max-width: 16ch; margin: 18px 0 20px; }
   .lead { max-width: 52ch; }
+  .vis { position: relative; aspect-ratio: 1; max-width: 440px; width: 100%; justify-self: end; }
+  .arc { position: absolute; inset: 0; width: 100%; fill: none; stroke: var(--sage-ink); stroke-opacity: .3; stroke-width: 1.5; stroke-dasharray: 2 8; stroke-linecap: round; }
+  .sun { position: absolute; left: 20%; top: 18%; width: 40px; height: 40px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fff4d6, #f7b871 60%, #ee9450); box-shadow: 0 0 40px 10px #f7c89b80; z-index: 2; }
+  :global(html.motion) .sun { animation: climb 2.4s cubic-bezier(.2,.8,.2,1) both .3s; }
+  @keyframes climb { from { left: 4%; top: 52%; opacity: 0; } }
+  .arch { position: absolute; left: 16%; right: 16%; top: 14%; bottom: 0; border-radius: 999px 999px 32px 32px; overflow: hidden; box-shadow: var(--shadow-lg); background: var(--sky); }
+  .arch::after { content: ''; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 8px #fbf8f3e6; pointer-events: none; }
+  :global(html.motion) .arch { animation: archin 1.3s cubic-bezier(.2,.8,.2,1) both .1s; }
+  @keyframes archin { from { clip-path: inset(100% 0 0 0 round 999px 999px 32px 32px); } to { clip-path: inset(0 round 999px 999px 32px 32px); } }
+  .arch__in { position: absolute; inset: -8% 0; }
+  .fb { background: linear-gradient(160deg, var(--sky), var(--sage)); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; } .vis { justify-self: start; max-width: 300px; } }
 </style>

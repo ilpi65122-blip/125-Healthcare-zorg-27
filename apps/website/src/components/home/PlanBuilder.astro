@@ -1,0 +1,149 @@
+---
+/**
+ * "Build an example plan": pick up to three life areas on a wheel; an example support plan
+ * writes itself in plain words. Illustrative only, nothing is stored.
+ */
+import { t, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const p = t(lang).home.plan;
+const n = p.areas.length;
+---
+<section id="plan" class="band plan" aria-labelledby="plan-h">
+  <div class="wrap grid">
+    <div class="left">
+      <p class="kicker">{p.kicker}</p>
+      <h2 id="plan-h" class="display h2" data-split>{p.title}</h2>
+      <p class="lead">{p.sub}</p>
+      <div class="wheel" role="group" aria-label={p.title}>
+        <svg class="wheel__rings" viewBox="0 0 400 400" aria-hidden="true">
+          <circle cx="200" cy="200" r="150" />
+          <circle cx="200" cy="200" r="96" class="r2" />
+          <circle cx="200" cy="200" r="150" class="prog" pathLength="100" />
+        </svg>
+        <div class="hub"><span class="hub__n">0</span><span class="hub__of">/3</span></div>
+        {p.areas.map((a, i) => (
+          <button type="button" class="area" data-id={a.id} aria-pressed="false" style={`--a:${(i / n) * 360 - 90}deg`}>
+            <span>{a.label}</span>
+          </button>
+        ))}
+      </div>
+      <p class="max" aria-live="polite"></p>
+    </div>
+
+    <article class="paper" aria-live="polite">
+      <header class="paper__head">
+        <span class="display paper__title">{p.card.title}</span>
+        <span class="stamp">{p.card.example}</span>
+      </header>
+      <ol class="goals"><li class="empty">{p.card.empty}</li></ol>
+      <dl class="meta">
+        <div><dt>{p.card.coach}</dt><dd>{p.card.coachValue}</dd></div>
+        <div><dt>{p.card.review}</dt><dd>{p.card.reviewValue}</dd></div>
+      </dl>
+      <p class="approved"><span class="seal" aria-hidden="true"></span>{p.card.approved}</p>
+    </article>
+  </div>
+  <script type="application/json" class="plan__data" set:html={JSON.stringify({ areas: p.areas, card: p.card, max: p.max })} />
+</section>
+
+<script>
+  const sec = document.querySelector<HTMLElement>('#plan');
+  if (sec) {
+    const { areas, card, max } = JSON.parse(sec.querySelector('.plan__data')!.textContent!);
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const list = sec.querySelector('.goals')!;
+    const hub = sec.querySelector('.hub__n')!;
+    const msg = sec.querySelector('.max')!;
+    const ring = sec.querySelector<SVGCircleElement>('.prog')!;
+    const chosen: string[] = [];
+    const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+    function type(el: HTMLElement, text: string) {
+      if (reduce) { el.textContent = text; return; }
+      let i = 0;
+      const step = () => { el.textContent = text.slice(0, ++i); if (i < text.length) setTimeout(step, 16); };
+      step();
+    }
+    function render(added?: string) {
+      hub.textContent = String(chosen.length);
+      ring.style.strokeDashoffset = String(100 - (chosen.length / 3) * 100);
+      sec!.classList.toggle('is-full', chosen.length === 3);
+      if (!chosen.length) { list.innerHTML = `<li class="empty">${esc(card.empty)}</li>`; return; }
+      list.innerHTML = chosen.map((id, i) => {
+        const a = areas.find((x: { id: string }) => x.id === id);
+        return `<li class="goal" data-id="${id}"><span class="goal__n">${i + 1}</span><div><p class="goal__area">${esc(a.label)}</p><p class="goal__g"><b>${esc(card.goal)}:</b> <span class="tw">${id === added ? '' : esc(a.goal)}</span></p><p class="goal__s"><b>${esc(card.step)}:</b> ${esc(a.step)}</p></div></li>`;
+      }).join('');
+      if (added) {
+        const a = areas.find((x: { id: string }) => x.id === added);
+        const li = list.querySelector<HTMLElement>(`[data-id="${added}"]`)!;
+        li.classList.add('new');
+        type(li.querySelector('.tw')!, a.goal);
+      }
+    }
+    sec.querySelectorAll<HTMLButtonElement>('.area').forEach((b) => b.addEventListener('click', () => {
+      const id = b.dataset.id!;
+      const at = chosen.indexOf(id);
+      msg.textContent = '';
+      if (at >= 0) { chosen.splice(at, 1); b.setAttribute('aria-pressed', 'false'); render(); return; }
+      if (chosen.length >= 3) { msg.textContent = max; b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake'); return; }
+      chosen.push(id); b.setAttribute('aria-pressed', 'true'); render(id);
+    }));
+  }
+</script>
+
+<style>
+  .plan { background: var(--sky); overflow: hidden; }
+  .plan::before { content: ''; position: absolute; width: 60vw; height: 60vw; right: -20vw; top: -20vw; border-radius: 50%; background: radial-gradient(circle, #ffffff99, transparent 65%); pointer-events: none; }
+  .grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); align-items: center; }
+  .left h2 { margin: 16px 0 14px; }
+  .wheel { position: relative; width: min(440px, 100%); aspect-ratio: 1; margin-top: 34px; --r: 42%; }
+  .wheel__rings { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+  .wheel__rings circle { stroke: #2f6b5530; stroke-width: 1.5; stroke-dasharray: 3 7; }
+  .wheel__rings .r2 { stroke: #2f6b551f; stroke-dasharray: none; fill: #ffffff80; }
+  .wheel__rings .prog { stroke: var(--sage-ink); stroke-width: 4; stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; transform: rotate(-90deg); transform-origin: center; transition: stroke-dashoffset .6s cubic-bezier(.2,.8,.2,1); }
+  :global(html.motion) .wheel__rings circle:first-child { animation: spin 60s linear infinite; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .hub { position: absolute; left: 50%; top: 50%; translate: -50% -50%; display: flex; align-items: baseline; font-family: var(--display); color: var(--deep); }
+  .hub__n { font-size: 72px; line-height: 1; transition: transform .3s; }
+  .hub__of { font-size: 26px; opacity: .5; }
+  .area { position: absolute; left: 50%; top: 50%; transform: rotate(var(--a)) translate(var(--wr, 150px)) rotate(calc(var(--a) * -1)); translate: -50% -50%;
+    min-height: 40px; padding: 8px 14px; border-radius: var(--pill); border: 1.5px solid #2f6b5533; background: #fff; color: var(--ink); font: 600 14px var(--font); white-space: nowrap; cursor: pointer; box-shadow: 0 8px 20px -14px #17302c66;
+    transition: background .25s, color .25s, border-color .25s, box-shadow .25s, scale .25s; }
+  .wheel { container-type: inline-size; }
+  @container (min-width: 1px) { .area { --wr: 40cqw; } }
+  .area:hover { border-color: var(--sage-ink); scale: 1.05; }
+  .area[aria-pressed='true'] { background: var(--deep); color: #fff; border-color: var(--deep); box-shadow: 0 12px 26px -12px #123f3a; }
+  .area[aria-pressed='true']::before { content: '✓ '; color: var(--warm); }
+  .area.shake { animation: shake .4s; }
+  @keyframes shake { 25% { translate: calc(-50% - 4px) -50%; } 75% { translate: calc(-50% + 4px) -50%; } }
+  .max { min-height: 24px; margin-top: 8px; font-size: 14px; color: var(--coral-ink); font-weight: 600; }
+
+  .paper { position: relative; padding: clamp(24px, 3vw, 40px); border-radius: 28px; background: #fffdf9; box-shadow: var(--shadow-lg); rotate: 1.2deg; min-height: 480px; display: flex; flex-direction: column;
+    background-image: repeating-linear-gradient(transparent 0 35px, #2f6b5512 35px 36px); background-position: 0 92px; transition: rotate .5s; }
+  .paper:hover { rotate: 0deg; }
+  .paper::before { content: ''; position: absolute; left: 50%; top: -14px; width: 110px; height: 28px; translate: -50% 0; rotate: -3deg; background: #f7c89bb3; border-radius: 4px; }
+  .paper__head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1.5px solid var(--ink); }
+  .paper__title { font-size: 30px; }
+  .stamp { font: 700 12px var(--font); letter-spacing: .14em; text-transform: uppercase; color: var(--coral-ink); border: 2px solid currentColor; padding: 4px 10px; border-radius: 8px; rotate: -8deg; opacity: .85; }
+  .goals { list-style: none; padding: 0; margin: 18px 0; display: grid; gap: 14px; flex: 1; align-content: start; }
+  .goals :global(.empty) { color: var(--soft); font-style: italic; font-family: var(--display); font-size: 20px; padding-top: 30px; }
+  .goals :global(.goal) { display: grid; grid-template-columns: 34px 1fr; gap: 12px; }
+  :global(html.motion) .goals :global(.goal.new) { animation: goalin .6s cubic-bezier(.2,.8,.2,1); }
+  @keyframes goalin { from { opacity: 0; transform: translateY(10px); } }
+  .goals :global(.goal__n) { width: 34px; height: 34px; border-radius: 50%; background: var(--sky); color: var(--sage-ink); font: 600 16px var(--display); display: grid; place-items: center; }
+  .goals :global(.goal__area) { font: 500 20px/1.2 var(--display); margin-bottom: 4px; }
+  .goals :global(.goal__g), .goals :global(.goal__s) { font-size: 15px; color: var(--soft); }
+  .goals :global(b) { color: var(--ink); font-weight: 600; }
+  .goals :global(.tw) { font-family: var(--display); font-style: italic; font-size: 17px; color: var(--sage-ink); }
+  .meta { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 0; padding-top: 14px; border-top: 1px dashed var(--line); }
+  .meta dt { font-size: 13px; color: var(--soft); }
+  .meta dd { margin: 2px 0 0; font-weight: 600; }
+  .approved { display: flex; align-items: center; gap: 10px; margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--sage-ink); }
+  .seal { width: 26px; height: 26px; border-radius: 50%; background: var(--sage-ink); position: relative; flex: none; }
+  .seal::after { content: ''; position: absolute; left: 8px; top: 7px; width: 9px; height: 5px; border: solid #fff; border-width: 0 0 2.5px 2.5px; rotate: -45deg; }
+  .plan.is-full .seal { animation: seal .6s cubic-bezier(.2,1.4,.3,1); }
+  @keyframes seal { from { scale: .2; } }
+
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .wheel { margin-inline: auto; } }
+  @media (max-width: 480px) { .area { font-size: 12px; padding: 6px 10px; min-height: 36px; } .hub__n { font-size: 54px; } }
+</style>
