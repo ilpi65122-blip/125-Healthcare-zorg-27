@@ -7,7 +7,6 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const d = t(lang);
 const w = d.home.who;
-const img: Record<string, string> = { 'young-parent': 'parent-window', 'moving-out': 'first-keys', family: 'breakfast', adult: 'canal-walk' };
 ---
 <section id="who" class="band who" aria-labelledby="who-h">
   <div class="wrap">
@@ -24,7 +23,7 @@ const img: Record<string, string> = { 'young-parent': 'parent-window', 'moving-o
     </div>
     {w.items.map((it, i) => (
       <div class="panel" role="tabpanel" id={`panel-${it.id}`} aria-labelledby={`tab-${it.id}`} hidden={i !== 0} tabindex="0">
-        <div class="art fx-card"><Photo name={img[it.id] ?? `sit-${it.id}`} class="sitimg" sizes="(min-width: 900px) 50vw, 92vw"><SituationScene variant={it.id} /></Photo><span class="illu-label">{d.illustration}</span></div>
+        <div class="art fx-card"><Photo name={`sit-${it.id}`} class="sitimg" sizes="(min-width: 900px) 50vw, 92vw"><SituationScene variant={it.id} /></Photo><span class="illu-label">{d.illustration}</span></div>
         <div class="txt">
           <h3 class="display">{it.title}</h3>
           <p class="lead">{it.text}</p>

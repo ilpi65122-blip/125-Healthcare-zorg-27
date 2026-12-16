@@ -42,7 +42,7 @@ html.motion .kicker::before { animation: pulse-dot 2.4s ease-in-out infinite; }
 .on-dark .lead { color: #d4e3dc; }
 
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
-.band { padding-block: clamp(72px, 10vw, 140px); position: relative; }
+.band { padding-block: clamp(56px, 7vw, 104px); position: relative; }
 .band--sky { background: var(--sky); }
 .band--deep { background: var(--deep); color: #fff; }
 
@@ -95,6 +95,11 @@ html.motion .reveal.is-in { opacity: 1; transform: none; }
 }
 
 /* ===== Motion layer (v2) ===== */
+.progress-sun { position: fixed; top: -5px; left: 0; z-index: 81; width: 13px; height: 13px; border-radius: 50%; translate: -50% 0; background: radial-gradient(circle at 35% 35%, #fff4d6, #f7b871 60%, #ee9450); box-shadow: 0 0 12px 3px #f7c89b99; transition: background .6s, box-shadow .6s; pointer-events: none; }
+.progress-sun.is-moon { background: #f4ecd8; box-shadow: inset -4px -1px 0 0 #c9c1ae, 0 0 12px 2px #f4ecd877; }
+html.big-text { --fs-body: 19.5px; }
+html.big-text .lead { font-size: clamp(20px, 1.8vw, 24px); }
+html.big-text main :where(p, li, label, summary, dd, .card__text, .opt__h) { font-size: max(1em, 17.5px); }
 .progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 80; background: linear-gradient(90deg, var(--sage-ink), var(--sage), var(--warm)); transform-origin: left; transform: scaleX(0); }
 .grain {
   position: fixed; inset: -50%; z-index: 70; pointer-events: none; opacity: .05; mix-blend-mode: overlay;

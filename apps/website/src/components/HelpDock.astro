@@ -1,0 +1,50 @@
+---
+/** Floating quick-help button: appears after the first screen, opens three clear next steps. */
+import Icon from './ui/Icon.astro';
+import { t, href, type Lang } from '../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+---
+<div class="dock" data-open="false">
+  <div class="dock__menu" id="dock-menu" hidden>
+    <a href={href(lang, '/refer/')}><span class="i"><Icon name="doc" size={20} /></span>{d.help.refer}</a>
+    <a href={href(lang, '/contact/')}><span class="i"><Icon name="chat" size={20} /></span>{d.help.call}</a>
+    <a href={`${href(lang, '/')}#faq`}><span class="i"><Icon name="heart" size={20} /></span>{d.help.faq}</a>
+  </div>
+  <button type="button" class="dock__btn" aria-expanded="false" aria-controls="dock-menu" data-open-l={d.help.open} data-close-l={d.help.close}>
+    <span class="pulse" aria-hidden="true"></span><span class="dock__l">{d.help.open}</span>
+  </button>
+</div>
+<script>
+  const dock = document.querySelector<HTMLElement>('.dock');
+  if (dock) {
+    const btn = dock.querySelector<HTMLButtonElement>('.dock__btn')!;
+    const menu = dock.querySelector<HTMLElement>('.dock__menu')!;
+    const label = btn.querySelector('.dock__l')!;
+    const set = (open: boolean) => {
+      dock.dataset.open = String(open); menu.hidden = !open; btn.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? btn.dataset.closeL! : btn.dataset.openL!;
+    };
+    btn.addEventListener('click', () => set(dock.dataset.open !== 'true'));
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && dock.dataset.open === 'true') { set(false); btn.focus(); } });
+    document.addEventListener('click', (e) => { if (!dock.contains(e.target as Node)) set(false); });
+    const show = () => dock.classList.toggle('is-shown', scrollY > innerHeight * 0.6);
+    show(); addEventListener('scroll', show, { passive: true });
+  }
+</script>
+<style>
+  .dock { position: fixed; right: clamp(12px, 2vw, 28px); bottom: clamp(12px, 2vw, 28px); z-index: 60; display: grid; justify-items: end; gap: 10px; opacity: 0; translate: 0 20px; pointer-events: none; transition: opacity .4s, translate .4s cubic-bezier(.2,.8,.2,1); }
+  .dock.is-shown { opacity: 1; translate: 0 0; pointer-events: auto; }
+  .dock__btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px 0 18px; border-radius: var(--pill); border: 0; background: var(--deep); color: #fff; font: 700 15px var(--font); cursor: pointer; box-shadow: 0 16px 40px -12px #0b2b28aa; transition: background .2s, transform .2s; }
+  .dock__btn:hover { background: var(--sage-ink); transform: translateY(-2px); }
+  .pulse { width: 10px; height: 10px; border-radius: 50%; background: var(--warm); box-shadow: 0 0 0 0 #f7c89b99; }
+  :global(html.motion) .pulse { animation: dp 2s infinite; }
+  @keyframes dp { to { box-shadow: 0 0 0 12px #f7c89b00; } }
+  .dock__menu { display: grid; gap: 6px; padding: 8px; border-radius: 24px; background: #fbf8f3f5; border: 1px solid var(--line); box-shadow: var(--shadow-lg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); min-width: 250px; }
+  :global(html.motion) .dock__menu:not([hidden]) { animation: dm .35s cubic-bezier(.2,1.2,.3,1); transform-origin: bottom right; }
+  @keyframes dm { from { opacity: 0; scale: .9; } }
+  .dock__menu a { display: flex; align-items: center; gap: 12px; padding: 10px 14px 10px 10px; min-height: 48px; border-radius: 16px; color: var(--ink); text-decoration: none; font-weight: 600; transition: background .2s; }
+  .dock__menu a:hover { background: var(--sky); }
+  .i { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--sky); color: var(--sage-ink); flex: none; }
+</style>

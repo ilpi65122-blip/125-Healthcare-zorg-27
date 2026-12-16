@@ -7,6 +7,7 @@ import '@fontsource/figtree/800.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import HelpDock from '../components/HelpDock.astro';
 import { site } from '../data/site';
 import { t, type Lang, locales, switchLang, withBase } from '../i18n/ui';
 
@@ -31,10 +32,12 @@ const path = Astro.url.pathname;
     {Astro.site && locales.map((l) => <link rel="alternate" hreflang={l} href={new URL(switchLang(path, l), Astro.site)} />)}
     <script is:inline>
       if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('motion');
+      try { if (localStorage.getItem('zi-text') === 'big') document.documentElement.classList.add('big-text'); } catch (e) {}
     </script>
   </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
+    <div class="progress-sun" aria-hidden="true"></div>
     <a class="skip" href="#main">{d.skip}</a>
     <Header lang={lang} />
     <main id="main" tabindex="-1">
@@ -42,6 +45,7 @@ const path = Astro.url.pathname;
       {d.nlNotice && <p class="nl-notice" lang="nl">{d.nlNotice}</p>}
     </main>
     <Footer lang={lang} />
+    <HelpDock lang={lang} />
     <script>import '../scripts/fx';</script>
   </body>
 </html>
