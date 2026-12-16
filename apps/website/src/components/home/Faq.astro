@@ -1,0 +1,93 @@
+---
+/** Questions people ask: searchable accordion. Answers repeat only what the site already states. */
+import Photo from '../ui/Photo.astro';
+import Icon from '../ui/Icon.astro';
+import { t, href, type Lang } from '../../i18n/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const d = t(lang);
+const f = d.home.faq;
+---
+<section id="faq" class="band faq" aria-labelledby="faq-h">
+  <div class="wrap grid">
+    <div class="side">
+      <p class="kicker">{f.kicker}</p>
+      <h2 id="faq-h" class="display h2" data-split>{f.title}</h2>
+      <div class="pic wipe">
+        <Photo name="coach-bike" class="ph" sizes="(max-width: 960px) 90vw, 34vw"><div class="ph"></div></Photo>
+        <span class="illu-label">{d.illustration}</span>
+      </div>
+    </div>
+    <div class="list">
+      <label class="search">
+        <Icon name="chat" size={20} />
+        <span class="sr-only">{f.search}</span>
+        <input type="search" placeholder={f.search} autocomplete="off" />
+      </label>
+      <div class="qs">
+        {f.items.map((it) => (
+          <details class="qa">
+            <summary><span class="qt">{it.q}</span><span class="pm" aria-hidden="true"></span></summary>
+            <div class="ans"><p>{it.a}</p></div>
+          </details>
+        ))}
+      </div>
+      <p class="none" hidden>{f.none} <a href={href(lang, '/contact/')}>{d.cta.touch}</a></p>
+    </div>
+  </div>
+</section>
+<script>
+  const sec = document.querySelector<HTMLElement>('#faq');
+  if (sec) {
+    const input = sec.querySelector<HTMLInputElement>('input')!;
+    const items = [...sec.querySelectorAll<HTMLDetailsElement>('.qa')];
+    const none = sec.querySelector<HTMLElement>('.none')!;
+    const raw = items.map((d) => d.querySelector('.qt')!.textContent!);
+    const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
+    input.addEventListener('input', () => {
+      const q = input.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach((d, i) => {
+        const hit = !q || (raw[i]! + ' ' + d.querySelector('.ans')!.textContent).toLowerCase().includes(q);
+        d.hidden = !hit;
+        if (hit) shown++;
+        const qt = d.querySelector('.qt')!;
+        const at = q ? raw[i]!.toLowerCase().indexOf(q) : -1;
+        qt.innerHTML = at < 0 ? esc(raw[i]!) : esc(raw[i]!.slice(0, at)) + '<mark>' + esc(raw[i]!.slice(at, at + q.length)) + '</mark>' + esc(raw[i]!.slice(at + q.length));
+      });
+      none.hidden = shown > 0;
+    });
+    // Only one open at a time
+    items.forEach((d) => d.addEventListener('toggle', () => { if (d.open) items.forEach((o) => { if (o !== d) o.open = false; }); }));
+  }
+</script>
+<style>
+  .faq { background: var(--paper); }
+  .grid { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(32px, 6vw, 96px); align-items: start; }
+  .side { position: sticky; top: 120px; }
+  .side h2 { margin: 16px 0 26px; }
+  .pic { position: relative; aspect-ratio: 4 / 5; max-width: 380px; border-radius: 200px 200px 28px 28px; overflow: hidden; background: var(--sky); }
+  :global(html.motion) .pic.wipe { clip-path: inset(30% 0 0 0 round 200px 200px 28px 28px); }
+  :global(html.motion) .pic.wipe.is-in { clip-path: inset(0 0 0 0 round 200px 200px 28px 28px); }
+  .search { display: flex; align-items: center; gap: 12px; padding: 0 20px; min-height: 58px; border-radius: var(--pill); background: #fff; border: 1.5px solid var(--line); color: var(--soft); transition: border-color .2s, box-shadow .2s; }
+  .search:focus-within { border-color: var(--sage-ink); box-shadow: 0 0 0 4px #2f6b5522; }
+  .search input { flex: 1; border: 0; outline: 0; background: none; font: 500 17px var(--font); color: var(--ink); min-height: 54px; }
+  .qs { margin-top: 18px; display: grid; gap: 10px; }
+  .qa { border-radius: 22px; background: #fff; border: 1px solid var(--line); transition: box-shadow .3s, border-color .3s; }
+  .qa[open] { border-color: #2f6b5540; box-shadow: var(--shadow); }
+  summary { list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 22px; min-height: 64px; cursor: pointer; font: 500 19px/1.3 var(--display); letter-spacing: -.01em; border-radius: 22px; }
+  summary::-webkit-details-marker { display: none; }
+  summary :global(mark) { background: #f7c89b99; border-radius: 4px; padding: 0 2px; color: inherit; }
+  .pm { flex: none; position: relative; width: 34px; height: 34px; border-radius: 50%; background: var(--sky); transition: background .3s, rotate .4s; }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 12px; height: 2px; translate: -50% -50%; background: var(--sage-ink); border-radius: 2px; }
+  .pm::after { rotate: 90deg; transition: rotate .3s; }
+  .qa[open] .pm { background: var(--deep); rotate: 180deg; }
+  .qa[open] .pm::before, .qa[open] .pm::after { background: #fff; }
+  .qa[open] .pm::after { rotate: 0deg; }
+  .ans { padding: 0 22px 22px; color: var(--soft); max-width: 62ch; }
+  :global(html.motion) .qa[open] .ans { animation: ans .45s cubic-bezier(.2,.8,.2,1); }
+  @keyframes ans { from { opacity: 0; transform: translateY(-6px); } }
+  .none { margin-top: 18px; color: var(--soft); }
+  .none a { color: var(--sage-ink); font-weight: 600; }
+  @media (max-width: 960px) { .grid { grid-template-columns: 1fr; } .side { position: static; } .pic { display: none; } }
+</style>

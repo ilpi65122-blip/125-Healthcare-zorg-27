@@ -1,0 +1,29 @@
+---
+/** Brand mark: a roof over a rising sun, i.e. support at home. Name set in the display serif. */
+import { site } from '../../data/site';
+interface Props { tone?: 'dark' | 'light'; class?: string }
+const { tone = 'dark', class: cls } = Astro.props;
+const [first, ...rest] = site.name.split(' ');
+---
+<span class:list={['logo', `logo--${tone}`, cls]}>
+  <svg class="logo__mark" viewBox="0 0 32 32" aria-hidden="true">
+    <rect width="32" height="32" rx="10" class="logo__bg" />
+    <path d="M7.5 15.5 16 8.5l8.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+    <path d="M10.5 23.5a5.5 5.5 0 0 1 11 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+    <circle cx="16" cy="23.5" r="2.2" class="logo__sun" />
+  </svg>
+  <span class="logo__txt"><span class="logo__a">{first}</span> <span class="logo__b">{rest.join(' ')}</span></span>
+</span>
+<style>
+  .logo { display: inline-flex; align-items: center; gap: 10px; line-height: 1; }
+  .logo__mark { width: 34px; height: 34px; flex: none; color: #fff; }
+  .logo__bg { fill: var(--deep); }
+  .logo__sun { fill: var(--warm); }
+  .logo--light .logo__bg { fill: #ffffff1a; }
+  .logo__txt { font-family: var(--display); font-variation-settings: 'SOFT' 100, 'opsz' 48; font-size: 19px; letter-spacing: -.02em; white-space: nowrap; }
+  .logo__a { font-weight: 600; }
+  .logo__b { font-weight: 400; font-style: italic; color: var(--sage-ink); }
+  .logo--light .logo__b { color: var(--warm); }
+  :global(html.motion) .logo:hover .logo__sun { animation: rise .9s cubic-bezier(.2,.8,.2,1); }
+  @keyframes rise { 0% { transform: translateY(5px); opacity: 0; } 100% { transform: none; opacity: 1; } }
+</style>

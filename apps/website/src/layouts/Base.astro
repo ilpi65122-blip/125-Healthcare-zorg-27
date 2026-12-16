@@ -1,5 +1,6 @@
 ---
-import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/fraunces/full.css';
+import '@fontsource-variable/fraunces/full-italic.css';
 import '@fontsource/figtree/400.css';
 import '@fontsource/figtree/600.css';
 import '@fontsource/figtree/800.css';
@@ -23,7 +24,7 @@ const path = Astro.url.pathname;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <meta name="theme-color" content="#163a5f" />
+    <meta name="theme-color" content="#fbf8f3" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <link rel="icon" href={withBase('/favicon.svg')} type="image/svg+xml" />
     {Astro.site && <link rel="canonical" href={new URL(path, Astro.site)} />}
@@ -34,7 +35,6 @@ const path = Astro.url.pathname;
   </head>
   <body>
     <div class="progress" aria-hidden="true"></div>
-    <div class="grain" aria-hidden="true"></div>
     <a class="skip" href="#main">{d.skip}</a>
     <Header lang={lang} />
     <main id="main" tabindex="-1">
@@ -47,5 +47,5 @@ const path = Astro.url.pathname;
 </html>
 <style>
   main:focus { outline: none; }
-  .nl-notice { margin: 0; padding: 14px var(--pad); text-align: center; font-size: 15px; font-weight: 600; background: var(--warm); color: var(--ink); }
+  .nl-notice { margin: 0; padding: 14px var(--pad); text-align: center; font-size: 15px; font-weight: 600; background: var(--sky); color: var(--ink); }
 </style>

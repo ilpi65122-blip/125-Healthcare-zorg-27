@@ -18,23 +18,28 @@ p { margin: 0; }
 
 .display {
   font-family: var(--display);
-  font-variation-settings: 'wdth' 78;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: -0.01em;
+  font-variation-settings: 'SOFT' 100, 'WONK' 0, 'opsz' 96;
+  font-weight: 500;
+  letter-spacing: -0.025em;
 }
+.display em, .serif-em { font-style: italic; font-weight: 400; color: var(--sage-ink); font-variation-settings: 'SOFT' 100, 'WONK' 1, 'opsz' 96; }
+.on-dark .display em { color: var(--warm); }
 .h1 { font-size: var(--fs-h1); }
 .h2 { font-size: var(--fs-h2); }
 .kicker {
   display: inline-flex; align-items: center; gap: .5em;
-  font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
-  color: var(--coral-ink);
+  font-size: 13px; font-weight: 600; letter-spacing: .02em;
+  color: var(--sage-ink); background: #2f6b5514; padding: 6px 12px 6px 10px; border-radius: var(--pill);
 }
-.kicker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--coral); }
+.kicker::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--sage-ink); box-shadow: 0 0 0 4px #2f6b5522; }
+html.motion .kicker::before { animation: pulse-dot 2.4s ease-in-out infinite; }
+@keyframes pulse-dot { 50% { box-shadow: 0 0 0 7px #2f6b5500; } }
+.on-dark .kicker { background: #ffffff14; }
+.on-dark .kicker::before { background: var(--warm); }
 .on-dark .kicker { color: var(--warm); }
 .lead { font-size: clamp(18px, 1.6vw, 21px); color: var(--soft); max-width: var(--read); }
 .on-dark { color: #fff; }
-.on-dark .lead { color: #d6e2ee; }
+.on-dark .lead { color: #d4e3dc; }
 
 .wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--pad); }
 .band { padding-block: clamp(72px, 10vw, 140px); position: relative; }
@@ -55,10 +60,12 @@ p { margin: 0; }
   transition: background .2s, color .2s, border-color .2s, transform .2s;
 }
 .pill:hover { transform: translateY(-1px); }
-.pill--primary { background: var(--coral); color: #fff; }
-.pill--primary:hover { background: var(--coral-ink); }
+.pill--primary { background: var(--deep); color: #fff; }
+.pill--primary:hover { background: var(--sage-ink); }
+.pill--warm { background: var(--coral); color: #fff; }
+.pill--warm:hover { background: var(--coral-ink); }
 .pill--primary .dot { width: 22px; height: 22px; border-radius: 50%; background: #0000002e; display: grid; place-items: center; }
-.pill--primary .dot::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #fff; }
+.pill--primary .dot::after { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--warm); }
 .pill--ghost { padding-inline: 22px; border-color: currentColor; background: transparent; }
 .on-dark .pill--ghost, .pill--ghost.light { color: #fff; border-color: #ffffffb3; }
 .on-dark .pill--ghost:hover { background: #ffffff1a; }
@@ -66,17 +73,17 @@ p { margin: 0; }
 /* Small honesty label on illustrated bands */
 .illu-label {
   position: absolute; right: 14px; bottom: 12px; z-index: 3;
-  font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
-  color: #fff; background: #0c1a2bb3; padding: 5px 9px; border-radius: 6px;
+  font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase;
+  color: #fff; background: #17302c99; padding: 5px 10px; border-radius: 999px; backdrop-filter: blur(6px);
 }
 
 .prose { max-width: var(--read); }
-.prose h2 { font-size: clamp(24px, 2.6vw, 34px); margin: 1.6em 0 .5em; font-family: var(--display); font-variation-settings: 'wdth' 82; font-weight: 800; }
+.prose h2 { font-size: clamp(26px, 2.6vw, 36px); margin: 1.6em 0 .5em; font-family: var(--display); font-variation-settings: 'SOFT' 100, 'opsz' 72; font-weight: 500; letter-spacing: -.02em; }
 .prose h3 { font-size: var(--fs-h3); margin: 1.4em 0 .4em; }
 .prose p, .prose ul, .prose ol { margin: 0 0 1em; }
 .prose li { margin-bottom: .35em; }
-.prose a { color: var(--coral-ink); font-weight: 600; }
-.prose blockquote { margin: 1.2em 0; padding: 14px 18px; background: var(--sky); border-radius: 12px; }
+.prose a { color: var(--sage-ink); font-weight: 600; }
+.prose blockquote { margin: 1.2em 0; padding: 16px 20px; background: var(--sky); border-radius: 18px; }
 
 /* Scroll reveal: CSS scroll timeline where supported; JS fallback adds .is-in */
 .reveal { opacity: 1; }
@@ -88,7 +95,7 @@ html.motion .reveal.is-in { opacity: 1; transform: none; }
 }
 
 /* ===== Motion layer (v2) ===== */
-.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 80; background: linear-gradient(90deg, var(--coral), var(--warm)); transform-origin: left; transform: scaleX(0); }
+.progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 80; background: linear-gradient(90deg, var(--sage-ink), var(--sage), var(--warm)); transform-origin: left; transform: scaleX(0); }
 .grain {
   position: fixed; inset: -50%; z-index: 70; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -113,7 +120,7 @@ html.motion .wipe.is-in { clip-path: inset(0 0 0 0 round 20px); }
 /* card spotlight + tilt */
 .fx-card { position: relative; transform: perspective(900px) rotateX(var(--rx, 0)) rotateY(var(--ry, 0)); transition: transform .35s ease, box-shadow .35s ease, border-color .35s; isolation: isolate; }
 .fx-card::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: -1; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #ffd9a033, transparent 55%); }
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), #9cc3a838, transparent 55%); }
 .fx-card:hover::after { opacity: 1; }
 
 /* cursor light on dark bands */
@@ -124,7 +131,7 @@ html.motion .wipe.is-in { clip-path: inset(0 0 0 0 round 20px); }
 
 /* photo helpers */
 .ph { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.pill--primary { transition: background .2s, translate .25s ease, transform .2s; box-shadow: 0 10px 30px -10px #d94c3d99; }
+.pill--primary { transition: background .2s, translate .25s ease, transform .2s; box-shadow: 0 10px 30px -12px #123f3a99; }
 
 @media (prefers-reduced-motion: reduce) {
   .grain { animation: none; }
